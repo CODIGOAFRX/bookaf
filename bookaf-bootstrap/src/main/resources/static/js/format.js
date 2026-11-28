@@ -1,4 +1,5 @@
-// Formato de cifras y horas en es-ES. Solo para mostrar: la aritmética de dinero la hace el backend.
+// Formato de cifras y horas en es-ES. Solo para mostrar: la aritmética de dinero la hace el backend
+// (la estimación del botón Enviar se calcula en céntimos BigInt, sin flotantes).
 
 const grouping = (() => {
   try { new Intl.NumberFormat('es-ES', { useGrouping: 'always' }); return 'always'; } catch { return true; }
@@ -8,9 +9,16 @@ const fmt2 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumF
 const fmt3 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3, useGrouping: grouping });
 const fmt0 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0, useGrouping: grouping });
 
-/** Precio o importe (string decimal o número) → «4.002,00». */
+const DECIMAL = /^-?\d+(\.\d+)?$/;
+
+/**
+ * Precio o importe (string decimal, BigInt o número) → «4.002,00». Los strings decimales se pasan tal cual a
+ * Intl, que los formatea como decimales exactos: un importe de 18 cifras no pierde los céntimos por el camino.
+ */
 export function money(v) {
   if (v === null || v === undefined || v === '') return '—';
+  if (typeof v === 'bigint') return fmt2.format(v);
+  if (typeof v === 'string' && DECIMAL.test(v.trim())) return fmt2.format(v.trim());
   const n = typeof v === 'number' ? v : Number(v);
   return Number.isFinite(n) ? fmt2.format(n) : '—';
 }
@@ -75,7 +83,8 @@ export function normalizePrice(input) {
   const s = String(input ?? '').trim().replace(/\s/g, '').replace(',', '.');
   if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
   const [i, d = ''] = s.split('.');
-  return `${String(Number(i))}.${d.padEnd(2, '0')}`;
+  // Sin pasar por Number: los ceros a la izquierda se quitan como texto y la parte entera no pierde cifras.
+  return `${i.replace(/^0+(?=\d)/, '')}.${d.padEnd(2, '0')}`;
 }
 
 /** Precio en céntimos enteros (para redondeos de los presets, sin flotantes acumulados). */
@@ -84,6 +93,21 @@ export function toCents(price) {
   if (!s) return NaN;
   const [i, d] = s.split('.');
   return Number(i) * 100 + Number(d);
+}
+
+/** Precio en céntimos como BigInt: aritmética exacta para importes que no caben en un Number. */
+export function toCentsBig(price) {
+  const s = normalizePrice(price);
+  if (!s) return null;
+  const [i, d] = s.split('.');
+  return BigInt(i) * 100n + BigInt(d);
+}
+
+/** Céntimos BigInt → string decimal «1234.05» (lo que espera {@link money}). */
+export function fromCentsBig(c) {
+  const sign = c < 0n ? '-' : '';
+  const a = c < 0n ? -c : c;
+  return `${sign}${a / 100n}.${String(a % 100n).padStart(2, '0')}`;
 }
 
 export function fromCents(c) {

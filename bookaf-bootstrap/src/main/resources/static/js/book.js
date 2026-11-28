@@ -99,11 +99,17 @@ function render() {
   }
   const bids = b.bids.slice(0, ROWS);
   for (let i = 0; i < ROWS; i++) paintRow(bidRows[i], bids[i], 'BUY', t, i === 0);
+  // Las barras arrancan donde acaba el precio más largo visible (en ch de la fuente mono): nunca lo pisan.
+  const pxChars = Math.max(6, ...asks.map((l) => money(l.price).length), ...bids.map((l) => money(l.price).length));
+  bookEl.style.setProperty('--px-ch', pxChars);
+  // Con precios de más de 9 caracteres («99.999,99») no queda sitio al lado: la barra baja a una franja fina.
+  bookEl.toggleAttribute('data-px-largo', pxChars > 9);
 
-  // Último precio y variación respecto al último distinto.
+  // Último precio y variación respecto al último distinto. Sin un trade conocido en esta sesión (recién
+  // reconectado o tras un reset) no hay variación que enseñar: se calcularía contra un precio de otra vida.
   setText(pxEl, b.lastPrice ? money(b.lastPrice) : '—');
   const prev = state.prevLast[t];
-  if (b.lastPrice && prev) {
+  if (b.lastPrice && prev && state.lastTradeAt[t]) {
     const d = Number(b.lastPrice) - Number(prev);
     setText(chgEl, `${signed(d)} (${pct((d / Number(prev)) * 100)})`);
     chgEl.title = `Respecto al precio anterior, ${money(prev)}`;

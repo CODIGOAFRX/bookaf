@@ -32,10 +32,10 @@ El contrato que manda es [arquitectura.md](arquitectura.md).
 | 3.1 | QA de UI: playwright-cli, break-ui, review-animations y `/impeccable audit`, más la revisión final de impeccable | ✅ (audit 13/20 → arreglados los 3 P1 y los 4 P2; el tester dio VERDE en los 8 puntos y en la regresión; 254 tests sin Docker) |
 | 3.2 | ADRs 0001–0004 + README | ✅ (capturas en `docs/img/`) |
 
-## Deuda abierta (P3, no bloquea)
-- `mvn verify` falla sin Docker: `PostgresTestSupport` arranca el contenedor en un bloque `static`. Hay que usar `@Testcontainers(disabledWithoutDocker = true)` o un perfil de Maven. Los contract tests de PostgreSQL no se han vuelto a ejecutar en esta ronda.
-- `ticket.js:63` calcula el importe estimado con `Number`, y pierde precisión por encima de ~9·10¹³ €. `readForm` no limita la cantidad.
-- `como.js:58`: falta pasar el detalle del rechazo por `esDetail` («101050.50 EUR»).
-- Detalles de maquetación: el «·» del botón Enviar queda al principio de la segunda línea, el «·» de «datos de las …» queda colgando en el corro, el placeholder «precio de mercado» se corta a 1440 px y la barra de profundidad se monta sobre precios de 13 caracteres.
-- `book.js:105`: tras reiniciar el servidor, la variación se calcula contra el precio que el cliente tenía antes.
-- Los tests unitarios del dominio tardan unos 440 ms (el objetivo es 300 ms). Además hay un hilo no daemon en los tests de bootstrap (+30 s).
+## Fase 4 · Cierre de deuda y publicación
+| # | Tarea | Estado |
+|---|---|---|
+| 4.1 | Deuda P3: Testcontainers con `disabledWithoutDocker`, cierre del contexto postgres (`@DirtiesContext`, sin la espera de 30 s), importe exacto con BigInt y tope de cantidad, `esDetail` en «Cómo funciona», botón Enviar apilado, barras de profundidad con precios largos y variación tras reconectar | ✅ (269 tests sin Docker, 305 con Docker) |
+| 4.2 | Repo público en GitHub (CODIGOAFRX/bookaf) y demo en `pedrogomez.dev/proyecto/bookaf` con Cloudflare Containers (`worker/`) | ✅ (probada en vivo: página, API, SSE y consola sin errores) |
+
+Queda como está: los tests de dominio sin jqwik tardan 0,44 s, por el arranque en frío de JUnit (no llegan a los 300 ms).

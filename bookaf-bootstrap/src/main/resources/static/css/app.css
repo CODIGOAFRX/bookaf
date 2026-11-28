@@ -126,7 +126,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .phase[data-state="halted"] { color: var(--amarillo); }
 .phase[data-state="halted"] .dot { background: var(--amarillo); }
 .phase[data-state="open"] .dot { background: transparent; box-shadow: inset 0 0 0 2px #4FBF7F; }
-.stale { color: var(--tinta); font-weight: 600; font-size: 11.5px; background: var(--amarillo-claro); padding: 1px 5px; margin-right: 6px; }
+.stale { color: var(--tinta); font-weight: 600; font-size: 11.5px; background: var(--amarillo-claro); padding: 1px 5px; margin-right: 6px; white-space: nowrap; flex: none; }
 body.is-offline .book, body.is-offline .corro__stage, body.is-offline .stamps, body.is-offline .last, body.is-offline .tk__price, body.is-offline .okpill { opacity: .55; filter: grayscale(1); }
 .sp { flex: 1; }
 
@@ -219,6 +219,9 @@ input, select {
 }
 select { font-family: var(--ui); padding-right: 4px; }
 input:disabled { background: transparent; border-style: dashed; color: var(--suave); }
+/* El placeholder es texto, no cifra: fuente de interfaz. Si aun así no cabe, elipsis en vez de corte seco. */
+input::placeholder { font-family: var(--ui); }
+input { text-overflow: ellipsis; }
 input[aria-invalid="true"] { border-color: var(--fallo); box-shadow: inset 0 0 0 1px var(--fallo); }
 .field__err { font-size: 11.5px; color: var(--fallo); font-weight: 600; }
 .field__out { display: flex; align-items: center; height: 32px; padding: 0 9px; border: 1px dashed var(--linea-fuerte); border-radius: var(--r); color: var(--suave); }
@@ -248,7 +251,10 @@ input[aria-invalid="true"] { border-color: var(--fallo); box-shadow: inset 0 0 0
 .send__amt { font: 600 13px var(--num); letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .send > span { white-space: nowrap; }
 .send { flex-wrap: wrap; padding: 4px 10px; }
-.send__amt:not(:empty)::before { content: "· "; }
+.send__amt:not(:empty)::before { content: "· " / ""; }
+/* Si el importe no cabe en la línea de la etiqueta, baja entero y sin «·» delante (ticket.js mide el salto). */
+.send.is-stacked { flex-direction: column; gap: 0; padding-block: 6px; }
+.send.is-stacked .send__amt::before { content: none; }
 .send:active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) { .send:hover { filter: brightness(.96); } }
 .send[aria-busy="true"] { filter: saturate(.4); cursor: progress; }
@@ -324,14 +330,15 @@ input[aria-invalid="true"] { border-color: var(--fallo); box-shadow: inset 0 0 0
 .book__t thead th:last-child { width: 38%; }
 .side-row th { font: 700 11px var(--plate); letter-spacing: .12em; color: var(--suave); padding: 6px 16px 2px; text-transform: uppercase; text-align: left; }
 .lv td { height: 22px; padding: 0 16px; text-align: right; font-family: var(--num); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lv td:first-child { position: relative; text-align: left; }
+.lv td:first-child { position: relative; text-align: left; padding-right: 4px; } /* el precio gana 12 px: caben 13 caracteres */
 .lv td:last-child { font-family: var(--ui); font-size: 12px; text-align: right; }
 .lv.is-empty td { color: var(--debil); border-top: 1px dashed var(--linea); }
 .lv.is-empty td:last-child { font-size: 11.5px; }
 .lv__jks { display: inline-flex; gap: 2px; }
 .jk--unknown { background: transparent; box-shadow: inset 0 0 0 1px var(--linea-fuerte); }
 .lv__bar {
-  position: absolute; top: 5px; bottom: 5px; left: 70px; right: -100%;
+  /* Empieza tras el precio más largo visible (--px-ch lo pone book.js) más un respiro: no se monta sobre él. */
+  position: absolute; top: 5px; bottom: 5px; left: calc(16px + var(--px-ch, 6) * 1ch + 8px); right: -100%;
   width: 100%;
   transform-origin: left center; transform: scaleX(var(--w, 0));
   background: rgba(22, 24, 29, .09);
@@ -339,6 +346,10 @@ input[aria-invalid="true"] { border-color: var(--fallo); box-shadow: inset 0 0 0
   pointer-events: none;
 }
 .bids .lv__bar { background: rgba(22, 24, 29, .17); }
+/* Precios largos: la barra pasa a una franja bajo la fila, a lo ancho de la celda, sin tocar las cifras. */
+.book[data-px-largo] .lv__bar { top: auto; bottom: 1px; height: 3px; left: 16px; }
+.book[data-px-largo] .bids .lv__bar { background: rgba(22, 24, 29, .3); }
+.book[data-px-largo] .asks .lv__bar { background: rgba(22, 24, 29, .2); }
 .lv__px { position: relative; }
 .lv.is-over .lv__bar { background-image: linear-gradient(to left, var(--tinta) 0 3px, transparent 3px); }
 .lv.is-best td { font-weight: 600; }

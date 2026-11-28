@@ -7,7 +7,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.testcontainers.DockerClientFactory;
+import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.time.Duration;
@@ -19,18 +22,28 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = "server.shutdown=immediate")
 @ActiveProfiles("postgres")
+@Testcontainers(disabledWithoutDocker = true) // sin Docker la clase se salta entera
+/*
+ * El contexto se cierra al acabar la clase, con PostgreSQL vivo. Si se quedaba en la caché hasta el apagado de la
+ * JVM, el hook de Spring cerraba Hikari en paralelo a la retirada del contenedor: el connection-adder reintentaba
+ * contra una base muerta y surefire esperaba 30 s antes de matar el proceso
+ * («The exit has elapsed 30 seconds after System.exit(0)»).
+ */
+@DirtiesContext
 class PostgresProfileTest {
 
     /**
-     * Contenedor único arrancado a mano y sin parar al acabar la clase: el contexto de Spring queda en caché hasta
-     * que sale la JVM, y si la base se apagara antes, el relay, el housekeeping y el simulador se quedarían 30 s
-     * esperando a Hikari en el apagado (surefire acababa matando la JVM). Ryuk lo retira al terminar.
+     * Contenedor único arrancado a mano y sin parar al acabar la clase: tiene que seguir vivo mientras
+     * {@code @DirtiesContext} cierra el contexto (relay, housekeeping, simulador y Hikari). Ryuk lo retira al
+     * terminar la JVM. Sin Docker no se arranca y la clase entera queda desactivada.
      */
     @ServiceConnection
     static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:17-alpine");
 
     static {
-        POSTGRES.start();
+        if (DockerClientFactory.instance().isDockerAvailable()) {
+            POSTGRES.start();
+        }
     }
 
     @LocalServerPort

@@ -2,6 +2,7 @@
 import { state, on, h, setText, throttle } from './core.js';
 import { money, qty, ms, clock, parseIso } from './format.js';
 import { integrityDelta, getEntries } from './ledger.js';
+import { esDetail } from './ticket.js';
 
 const list = document.getElementById('claims');
 
@@ -56,7 +57,8 @@ const CLAIMS = [
     proof() {
       const r = live.rejection;
       if (!r) return null;
-      return [`${r.orderId} ${r.accountId} ${r.ticker} · ${r.reason}`, r.detail];
+      // El detalle llega en formato técnico («101050.50 EUR»): se pasa a es-ES como en la ficha.
+      return [`${r.orderId} ${r.accountId} ${r.ticker} · ${r.reason}`, r.detail ? esDetail(r.detail) : ''].filter(Boolean);
     },
   },
   {

@@ -1,6 +1,6 @@
 // Ficha de orden y presets de 1 clic. Todo va contra la API real; los errores muestran el ProblemDetail.
 import { state, on, emit, api, ApiError, h, setText, ACCOUNT, REASONS, STATUS, uuid } from './core.js';
-import { money, qty, normalizePrice, toCents, fromCents, hms, parseIso } from './format.js';
+import { money, qty, normalizePrice, toCents, fromCents, toCentsBig, fromCentsBig, hms, parseIso } from './format.js';
 import { refreshAccounts, fetchDeepBook } from './market.js';
 
 const form = document.getElementById('order-form');
@@ -16,6 +16,10 @@ const cashEl = document.querySelector('#wallet [data-cash]');
 const posEl = document.querySelector('#wallet [data-pos]');
 const walletTicker = document.querySelector('[data-wallet-ticker]');
 const presetBtns = [...document.querySelectorAll('[data-preset]')];
+const sendLabel = sendBtn.querySelector('[data-send-label]');
+
+/** Tope de títulos por orden: muy por encima de cualquier libro de la demo y lejos del límite de Number. */
+const MAX_QTY = 1_000_000_000;
 
 let priceAuto = true;     // el precio lo puso la app (se recoloca al cambiar de ticker)
 let lastSent = null;      // { body, key } de la última orden enviada, para el preset 5
@@ -34,7 +38,8 @@ function syncType() {
   const t = typeEl.value;
   const market = t === 'MARKET';
   priceEl.disabled = market;
-  priceEl.placeholder = market ? 'precio de mercado' : '';
+  // Corto a propósito: bajo la etiqueta «Precio (€)» se entiende, y cabe en la media columna a 1440 px.
+  priceEl.placeholder = market ? 'a mercado' : '';
   if (market) { clearErr(priceEl); priceEl.value = ''; priceAuto = true; } else if (!priceEl.value) { autoPrice(); }
   setText(tifEl, { LIMIT: 'GTC', MARKET: 'IOC', IOC: 'IOC', FOK: 'FOK' }[t]);
   syncAmount();
@@ -53,20 +58,42 @@ function autoPrice() {
   syncAmount();
 }
 
+/** Cantidad del formulario → { value } o { error } con el mensaje para el usuario. */
+function parseQty(raw) {
+  const v = String(raw ?? '').trim();
+  if (!/^\d+$/.test(v) || BigInt(v) === 0n) return { error: 'La cantidad es un número entero de títulos mayor que cero.' };
+  if (BigInt(v) > BigInt(MAX_QTY)) return { error: `Como máximo ${qty(MAX_QTY)} títulos por orden.` };
+  return { value: Number(v) };
+}
+
+/*
+ * El «·» entre la etiqueta y el importe solo tiene sentido en una línea. Se mide siempre en el estado base
+ * (con separador y con salto permitido): así la decisión no oscila al quitar el separador.
+ */
+function fitSend() {
+  sendBtn.classList.remove('is-stacked');
+  const stacked = amountEl.textContent !== '' && amountEl.offsetTop > sendLabel.offsetTop + 1;
+  sendBtn.classList.toggle('is-stacked', stacked);
+}
+new ResizeObserver(fitSend).observe(sendBtn);
+
 function syncAmount() {
-  const q = Number(qtyEl.value);
+  const { value: q } = parseQty(qtyEl.value);
   let px = typeEl.value === 'MARKET' ? null : normalizePrice(priceEl.value);
   if (typeEl.value === 'MARKET') {
     const b = state.books[state.ticker];
     px = side() === 'BUY' ? b?.asks[0]?.price : b?.bids[0]?.price;
   }
-  if (Number.isInteger(q) && q > 0 && px) {
-    const est = (q * toCents(px)) / 100;
+  const cents = px ? toCentsBig(px) : null;
+  if (q && cents !== null) {
+    // Céntimos BigInt: exacto aunque cantidad × precio pase de 2⁵³.
+    const est = fromCentsBig(BigInt(q) * cents);
     setText(amountEl, `${typeEl.value === 'MARKET' ? '≈ ' : ''}${money(est)} €`);
   } else {
     setText(amountEl, '');
   }
-  setText(sendBtn.querySelector('[data-send-label]'), side() === 'BUY' ? 'Enviar compra' : 'Enviar venta');
+  setText(sendLabel, side() === 'BUY' ? 'Enviar compra' : 'Enviar venta');
+  fitSend();
 }
 
 function paintWallet() {
@@ -122,13 +149,16 @@ function validatePrice() {
   clearErr(priceEl); return true;
 }
 function validateQty() {
-  const v = qtyEl.value.trim();
-  if (!/^\d+$/.test(v) || Number(v) <= 0) { setErr(qtyEl, 'La cantidad es un número entero de títulos mayor que cero.'); return false; }
+  const { error } = parseQty(qtyEl.value);
+  if (error) { setErr(qtyEl, error); return false; }
   clearErr(qtyEl); return true;
 }
 
+/** Cuerpo de la orden, o null (con el error ya pintado) si la cantidad no es válida o pasa del tope. */
 function readForm() {
-  const body = { accountId: ACCOUNT, ticker: state.ticker, side: side(), type: typeEl.value, quantity: Number(qtyEl.value.trim()) };
+  const { value: quantity, error } = parseQty(qtyEl.value);
+  if (error) { setErr(qtyEl, error); qtyEl.focus(); return null; }
+  const body = { accountId: ACCOUNT, ticker: state.ticker, side: side(), type: typeEl.value, quantity };
   if (typeEl.value !== 'MARKET') body.price = normalizePrice(priceEl.value);
   return body;
 }
@@ -177,8 +207,10 @@ form.addEventListener('submit', async (e) => {
   const okP = validatePrice();
   const okQ = validateQty();
   if (!okP || !okQ) { (okP ? qtyEl : priceEl).focus(); return; }
+  const body = readForm();
+  if (!body) return;
   if (!keyEl.value.trim()) keyEl.value = newKey();
-  await submit(readForm(), keyEl.value.trim());
+  await submit(body, keyEl.value.trim());
 });
 
 /* ── Presentación de resultados ────────────────────────────────── */

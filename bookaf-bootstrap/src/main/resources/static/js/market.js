@@ -24,8 +24,14 @@ export function levelAccounts(ticker, side, price, quantity) {
   return { accounts: [...owners.keys()].sort(), complete: known === quantity, knownOrders };
 }
 
+/*
+ * Libros cuyo próximo snapshot es una línea base nueva (tras reconectar el SSE): el precio que el cliente tenía
+ * antes del corte puede venir de otra vida del servidor, así que no sirve para calcular la variación.
+ */
+const rebase = new Set();
+
 function setBook(ticker, snap) {
-  const prev = state.books[ticker];
+  const prev = rebase.delete(ticker) ? null : state.books[ticker];
   if (prev && prev.lastPrice && snap.lastPrice && prev.lastPrice !== snap.lastPrice) {
     state.prevLast[ticker] = prev.lastPrice;
   }
@@ -174,4 +180,7 @@ on('sse:demo.reset', () => {
   loadAll();
 });
 
-on('resync', () => loadAll());
+on('resync', () => {
+  for (const t of state.tickers) { rebase.add(t); delete state.prevLast[t]; }
+  loadAll();
+});

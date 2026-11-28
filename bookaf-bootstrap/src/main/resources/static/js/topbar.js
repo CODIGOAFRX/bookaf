@@ -83,7 +83,8 @@ on('conn', (s) => {
   document.body.classList.toggle('is-offline', offline);
   for (const el of staleEls) {
     el.hidden = !offline;
-    if (offline) setText(el, state.lastLiveAt ? `datos de las ${hms(state.lastLiveAt)} · ` : 'sin datos · ');
+    // Sin «·» final: la placa ya se separa del texto vecino por margen y, en el corro, va sola.
+    if (offline) setText(el, state.lastLiveAt ? `datos de las ${hms(state.lastLiveAt)}` : 'sin datos');
   }
   if (offline) { state.mmEnabled = null; paintMm(); }
   if (s === 'reconnecting' || s === 'down') announce('Conexión en directo perdida. Reconectando.');

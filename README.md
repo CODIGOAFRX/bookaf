@@ -3,6 +3,8 @@
 **Motor de órdenes bursátiles con riesgo pre-trade y contabilidad de doble partida.**
 Java 21, Spring Boot 4 y Maven multimódulo, con **arquitectura hexagonal estricta** y un frontend en HTML, CSS y JavaScript sin frameworks que enseña la arquitectura funcionando en vivo.
 
+**Demo en vivo:** [pedrogomez.dev/proyecto/bookaf](https://pedrogomez.dev/proyecto/bookaf/) (Cloudflare Containers con el perfil memory; la primera visita tarda unos segundos en arrancar la JVM).
+
 > Todos los datos son simulados. Los tickers (BKAF, NOVA, ORBX) son ficticios y no representan a ninguna empresa real.
 
 ![BookAF en escritorio: ficha de orden, libro de BKAF, el corro con la traza de una orden MARKET por los puertos y el ledger cuadrado](docs/img/escritorio.png)
@@ -113,7 +115,7 @@ curl -N localhost:8080/api/events/stream
 | **Contract tests** | La misma suite de cada puerto out, ejecutada contra memoria y contra PostgreSQL (Testcontainers) |
 | Tests de arranque | Perfiles memory y postgres de extremo a extremo: REST, halt, SSE con trazas e integridad |
 
-`mvn verify` necesita Docker en marcha para los tests de PostgreSQL (Testcontainers).
+`mvn verify` pasa sin Docker: los tests de PostgreSQL (Testcontainers) se saltan solos si no hay daemon y se ejecutan si lo hay (269 tests sin Docker, 305 con él).
 
 ---
 

@@ -108,6 +108,8 @@ function render() {
   // Último precio y variación respecto al último distinto. Sin un trade conocido en esta sesión (recién
   // reconectado o tras un reset) no hay variación que enseñar: se calcularía contra un precio de otra vida.
   setText(pxEl, b.lastPrice ? money(b.lastPrice) : '—');
+  // El precio grande se ajusta a la columna según sus caracteres (mínimo 6, para que no salte con cada tick).
+  pxEl.style.setProperty('--chars', Math.max(6, pxEl.textContent.length));
   const prev = state.prevLast[t];
   if (b.lastPrice && prev && state.lastTradeAt[t]) {
     const d = Number(b.lastPrice) - Number(prev);
@@ -168,15 +170,16 @@ on('halt', (t) => { if (t === state.ticker) schedule(); });
 on('tick', () => { if (state.haltedUntil[state.ticker] || !haltEl.hidden) paintHalt(); });
 on('ticker', () => render());
 
-/* Destello del nivel que casa: breve, en color (sin movimiento) y como mucho uno por fila cada 350 ms. */
+/* Destello del nivel que casa: arcilla en dos pasos de 180 ms y fuera, sin fundido (el mismo compás que la cinta).
+   Como mucho uno por fila cada 400 ms: nunca más de tres destellos por segundo. */
 const lastFlash = new WeakMap();
 function flash(el) {
   const now = performance.now();
-  if (now - (lastFlash.get(el) || 0) < 350) return;
+  if (now - (lastFlash.get(el) || 0) < 400) return;
   lastFlash.set(el, now);
   el.animate(
-    [{ backgroundColor: 'rgb(242 194 48 / 0.95)' }, { backgroundColor: 'rgb(242 194 48 / 0)' }],
-    { duration: state.reducedMotion ? 450 : 650, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+    [{ backgroundColor: 'rgb(217 119 87 / 0.9)' }, { backgroundColor: 'rgb(217 119 87 / 0)' }],
+    { duration: 360, easing: 'steps(2, end)' },
   );
 }
 

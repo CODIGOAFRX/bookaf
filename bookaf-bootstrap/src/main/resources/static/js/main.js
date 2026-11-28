@@ -3,6 +3,7 @@ import { loadTickers, loadAll } from './market.js';
 import './topbar.js';
 import './book.js';
 import './corro.js';
+import './tape.js';
 import './ticket.js';
 import './chaos.js';
 import './ledger.js';

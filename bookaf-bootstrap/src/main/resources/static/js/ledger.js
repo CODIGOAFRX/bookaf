@@ -48,18 +48,18 @@ function render() {
   setText(tickerLbl, state.ticker);
   const list = entries.filter(relevant).slice(0, 25);
   if (!entries.length) {
-    body.replaceChildren(h('tr', {}, h('td', { colspan: 5, class: 'empty' }, 'Todavía no hay asientos.')));
+    body.replaceChildren(h('tr', {}, h('td', { colspan: 6, class: 'empty' }, 'Todavía no hay asientos.')));
     return;
   }
   if (!list.length) {
-    body.replaceChildren(h('tr', {}, h('td', { colspan: 5, class: 'empty' }, `Ningún asiento reciente toca ${state.ticker}. Lanza un preset o quita el filtro.`)));
+    body.replaceChildren(h('tr', {}, h('td', { colspan: 6, class: 'empty' }, `Ningún asiento reciente toca ${state.ticker}. Lanza un preset o quita el filtro.`)));
     return;
   }
   const frag = document.createDocumentFragment();
   for (const e of list) {
     const fresh = !seen.has(e.id) && seen.size > 0;
     const head = h('tr', { class: `entry${fresh ? ' is-new' : ''}` },
-      h('th', { colspan: 5, scope: 'rowgroup' },
+      h('th', { colspan: 6, scope: 'rowgroup' },
         h('b', {}, e.id), ` · nº ${e.sequence} · `, h('span', { class: 'stamp' }, clock(parseIso(e.postedAt))), ` · ${(e.description || '').toLowerCase().startsWith((ENTRY[e.kind] || e.kind).toLowerCase()) ? esNums(e.description) : `${ENTRY[e.kind] || e.kind}: ${esNums(e.description)}`}`,
         ` · hash ${e.hash.slice(0, 8)}…`));
     frag.append(head);
@@ -70,7 +70,9 @@ function render() {
         h('td', {}, h('span', { class: 'acc' }, jacket(p.owner), p.owner)),
         h('td', {}, `${KIND[p.kind] || p.kind}${p.asset !== 'EUR' ? ` ${p.asset}` : ''}`),
         h('td', { class: debit ? 'num' : 'num dash' }, debit ? amount(p) : '—'),
-        h('td', { class: debit ? 'num dash' : 'num' }, debit ? '—' : amount(p))));
+        h('td', { class: debit ? 'num dash' : 'num' }, debit ? '—' : amount(p)),
+        // Columna única con signo para pantallas estrechas (débito +, crédito −); en escritorio se oculta.
+        h('td', { class: 'num amt' }, `${debit ? '+' : '−'}${amount(p)}`)));
     });
   }
   for (const e of entries) seen.add(e.id);
@@ -85,7 +87,7 @@ async function load() {
     lastFetch = Date.now();
     render();
   } catch {
-    if (!entries.length) body.replaceChildren(h('tr', {}, h('td', { colspan: 5, class: 'empty' }, 'No se pudo cargar el ledger. Se reintenta con el siguiente asiento.')));
+    if (!entries.length) body.replaceChildren(h('tr', {}, h('td', { colspan: 6, class: 'empty' }, 'No se pudo cargar el ledger. Se reintenta con el siguiente asiento.')));
   }
 }
 

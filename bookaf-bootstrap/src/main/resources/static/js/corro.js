@@ -1,5 +1,6 @@
-// El corro: la traza de cada petición baja escalón a escalón por la arquitectura hexagonal.
+// La traza sobre el hexágono: cada petición baja escalón a escalón por la arquitectura hexagonal.
 // ENTRADA (adaptador driving) → PUERTO IN (aplicación) → DOMINIO → PUERTOS OUT → ADAPTADORES DRIVEN.
+// Cada golpe que enciende un puerto se emite también como «trace:beat»: la cinta (tape.js) imprime ese tramo.
 import { state, on, emit, h, setText } from './core.js';
 import { ms, clock, parseIso, money, qty } from './format.js';
 import { STATUS, REASONS } from './core.js';
@@ -7,7 +8,7 @@ import { STATUS, REASONS } from './core.js';
 const NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('ring');
 const ladder = document.getElementById('ladder');
-const stampsEl = document.getElementById('stamps');
+const capEl = document.getElementById('corro-cap');
 const sumEl = document.getElementById('corro-sum');
 const idEl = document.querySelector('[data-corro-id]');
 const simToggle = document.getElementById('sim-toggle');
@@ -24,7 +25,7 @@ const SHORT = {
   IdempotencyStore: 'Idempotencia', TransactionRunner: 'Transacción', EventPublisher: 'Eventos', MarketDataFeed: 'Feed',
   SequencePort: 'Secuencias', ClockPort: 'Reloj',
 };
-const short = (port) => SHORT[port] || port.replace(/(UseCase|Repository|Port|Store)$/, '');
+export const short = (port) => SHORT[port] || port.replace(/(UseCase|Repository|Port|Store)$/, '');
 
 /** Familia del adaptador real: «Memoria», «JPA», «Simulador»… */
 export function adapterFamily(adapter = '') {
@@ -36,16 +37,18 @@ export function adapterFamily(adapter = '') {
   return adapter.length > 12 ? `${adapter.slice(0, 11)}…` : adapter;
 }
 
-/* ── Geometría (viewBox 760 × 470): tres anillos con el mismo centro (x = 380) ─ */
+/* ── Geometría (viewBox 760 × 470): tres hexágonos con el mismo centro (x = 380, y = 235) ─
+   Hexágonos de lados planos arriba y abajo; c es lo que entra cada vértice lateral. Las fichas
+   quedan dentro de su anillo (comprobado vértice a vértice con estos números). */
 const G = {
-  outer: [4, 6, 756, 464, 56],
-  middle: [124, 40, 636, 430, 40],
+  outer: [4, 6, 756, 464, 28],
+  middle: [124, 40, 636, 430, 20],
   inner: [314, 150, 446, 320, 26],
   domY: 235,
-  drv: { x: 14, w: 100, y0: 140, dy: 56 },
-  inp: { x: 134, w: 160, y0: 100, dy: 52 },
-  out: { x: 466, w: 160, y0: 92, dy: 40 },
-  ad: { x: 646, w: 104 },
+  drv: { x: 22, w: 94, y0: 140, dy: 56 },
+  inp: { x: 142, w: 150, y0: 100, dy: 52 },
+  out: { x: 460, w: 156, y0: 92, dy: 40 },
+  ad: { x: 640, w: 94 },
   chipH: 26,
 };
 
@@ -56,8 +59,9 @@ function s(tag, attrs = {}, text) {
   return el;
 }
 
-function octagon([x0, y0, x1, y1, c]) {
-  return [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]]
+function hexagon([x0, y0, x1, y1, c]) {
+  const ym = (y0 + y1) / 2;
+  return [[x0 + c, y0], [x1 - c, y0], [x1, ym], [x1 - c, y1], [x0 + c, y1], [x0, ym]]
     .map((p) => p.join(',')).join(' ');
 }
 
@@ -66,7 +70,7 @@ const nodes = { drv: new Map(), inp: new Map(), out: new Map(), ad: new Map() };
 function chip(group, x, y, w, label, title) {
   const g = s('g', { class: 'r-node is-idle' });
   const tip = s('title', {}, title || label);
-  const rect = s('rect', { x, y, width: w, height: G.chipH, rx: 1 });
+  const rect = s('rect', { x, y, width: w, height: G.chipH });
   const text = s('text', { x: x + 8, y: y + 18 }, label);
   g.append(tip, rect, text);
   g._ = { x, y, w, text, rect, tip };
@@ -77,19 +81,11 @@ function chip(group, x, y, w, label, title) {
 function build() {
   svg.replaceChildren();
   svg.append(
-    s('polygon', { points: octagon(G.outer), fill: '#E2DED5', class: 'r-band' }),
-    s('polygon', { points: octagon(G.middle), fill: '#D6D1C6', class: 'r-band' }),
+    s('polygon', { points: hexagon(G.outer), class: 'r-band' }),
+    s('polygon', { points: hexagon(G.middle), class: 'r-band r-band--dash' }),
   );
+  // Sin rótulos de anillo: la forma ya dice entrada a la izquierda, salida a la derecha y dominio en el centro.
   const cx = (G.inner[0] + G.inner[2]) / 2;
-  svg.append(
-    s('line', { x1: cx, y1: G.outer[1], x2: cx, y2: G.middle[1], class: 'r-band' }),
-    s('line', { x1: cx, y1: G.middle[3], x2: cx, y2: G.outer[3], class: 'r-band' }),
-    s('text', { x: cx - 8, y: 29, 'text-anchor': 'end', class: 'r-cap' }, 'ENTRADA · DRIVING'),
-    s('text', { x: cx + 8, y: 29, class: 'r-cap' }, 'SALIDA · DRIVEN'),
-    s('text', { x: cx, y: 66, 'text-anchor': 'middle', class: 'r-cap' }, 'APLICACIÓN · PUERTOS'),
-    s('text', { x: G.inp.x, y: G.inp.y0 - 10, class: 'r-cap' }, 'IN'),
-    s('text', { x: G.out.x + G.out.w, y: G.out.y0 - 10, 'text-anchor': 'end', class: 'r-cap' }, 'OUT'),
-  );
 
   const wires = s('g', { class: 'r-wires' });
   svg.append(wires);
@@ -98,8 +94,8 @@ function build() {
   // Dominio
   const dom = s('g', { class: 'r-domain' });
   dom.append(
-    s('polygon', { points: octagon(G.inner), class: 'r-dom' }),
-    s('polygon', { points: octagon([G.inner[0] + 6, G.inner[1] + 6, G.inner[2] - 6, G.inner[3] - 6, G.inner[4] - 3]), class: 'r-dom-ring' }),
+    s('polygon', { points: hexagon(G.inner), class: 'r-dom' }),
+    s('polygon', { points: hexagon([G.inner[0] - 7, G.inner[1] - 6, G.inner[2] + 7, G.inner[3] + 6, G.inner[4] + 3]), class: 'r-dom-ring' }),
     s('text', { x: cx, y: 204, 'text-anchor': 'middle', class: 'r-dom-t' }, 'DOMINIO'),
     s('text', { x: cx, y: 226, 'text-anchor': 'middle', class: 'r-dom-s' }, 'casación · riesgo'),
     s('text', { x: cx, y: 244, 'text-anchor': 'middle', class: 'r-dom-s' }, 'breaker · asientos'),
@@ -130,7 +126,8 @@ function build() {
   OUT_PORTS.forEach((port, i) => {
     const y = G.out.y0 + i * G.out.dy;
     const n = chip(g, G.out.x, y, G.out.w, short(port), port);
-    const t = s('text', { x: G.out.x + G.out.w - 7, y: y + 18, 'text-anchor': 'end', class: 'r-ms' }, '');
+    n.classList.add('r-node--out'); // etiqueta y cifra comparten la ficha: un punto menos para que no se pisen
+    const t = s('text', { x: G.out.x + G.out.w - 6, y: y + 18, 'text-anchor': 'end', class: 'r-ms r-ms--in' }, '');
     g.append(t); n._.ms = t;
     nodes.out.set(port, n);
     // Sin placa hasta que una traza revela el adaptador real (nunca un «—» inventado).
@@ -166,7 +163,7 @@ function resetVisual() {
   for (const map of Object.values(nodes)) {
     for (const n of map.values()) {
       n.classList.remove('on', 'err');
-      if (map === nodes.ad) n.classList.add('is-idle'); // adaptador ya conocido pero no tocado: familia en tono débil
+      n.classList.add('is-idle'); // en reposo todo vuelve a filete: solo se enciende lo que toca esta traza
       if (n._.ms) n._.ms.classList.remove('on');
     }
   }
@@ -219,7 +216,7 @@ function plan(trace) {
     // en el orden de su primer step, con el total final. El descenso no pasa de ~1,5 s.
     const firsts = new Map();
     for (const b of outBeats) if (!firsts.has(b.step.port)) firsts.set(b.step.port, b);
-    for (const b of firsts.values()) beats.push({ ...b, agg: agg.get(b.step.port) });
+    for (const b of firsts.values()) beats.push({ ...b, agg: agg.get(b.step.port), grouped: true });
   } else {
     beats.push(...outBeats);
   }
@@ -292,8 +289,28 @@ function applyBeat(b, p, idx) {
       if (state.reducedMotion) go(); else timers.push(setTimeout(go, Math.min(70, p.gap / 2)));
     }
   }
-  stampBeat(b, p, idx);
   ladderBeat(b, p);
+  miniBeat(b, p);
+  emit('trace:beat', tapeBeat(b, p, idx));
+}
+
+/** Lo que la cinta necesita de cada golpe: etiqueta en español, ms y estado. */
+function tapeBeat(b, p, idx) {
+  const base = { traceId: p.traceId, index: idx, sim: p.sim, kind: b.kind };
+  if (b.kind === 'drv') {
+    return { ...base, label: b.step ? `Entrada ${b.step.port}` : 'Simulador', ms: b.step ? Number(b.step.durationMs) : null, stamp: clock(p.t0), err: techErr(p, b.step) };
+  }
+  if (b.kind === 'in') return { ...base, label: short(b.step.port), ms: Number(b.step.durationMs), err: techErr(p, b.step) };
+  if (b.kind === 'dom') {
+    return { ...base, label: p.rejected ? `Dominio · ${p.reason || 'rechazo'}` : 'Dominio', ms: Number(p.done.domainMs), err: p.rejected };
+  }
+  const n = b.grouped ? b.agg.n : 1;
+  return {
+    ...base,
+    label: `${short(b.step.port)}${n > 1 ? ` ×${n}` : ''}`,
+    ms: b.grouped ? b.agg.total : Number(b.step.durationMs),
+    err: b.step.outcome === 'ERROR' && !p.rejected,
+  };
 }
 
 /**
@@ -309,63 +326,98 @@ function light(el) {
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
 }
 
-/* ── Sellos ─────────────────────────────────────────────────────── */
-const stamps = Object.fromEntries([...stampsEl.children].map((li) => [li.dataset.stamp, li]));
-
-function setStamp(key, { t, msText, on: isOn = true, err = false, sim = false, title = '' }) {
-  const li = stamps[key];
-  li.classList.toggle('off', !isOn);
-  li.classList.toggle('on', isOn);
-  li.classList.toggle('sim', sim);
-  li.classList.toggle('err', err);
-  setText(li.querySelector('.st__t'), t);
-  setText(li.querySelector('.st__ms'), msText);
-  li.title = title;
+/* ── Pie en serif: qué tocó la traza y cuánto tardó (lo que antes contaban los sellos) ── */
+function caption(p) {
+  if (!capEl) return;
+  const ports = new Set(p.steps.filter((st) => st.layer !== 'DRIVING_ADAPTER').map((st) => st.port)).size;
+  const total = ms(p.done.adapterMs || p.done.totalMs);
+  const info = orderInfo.get(p.traceId);
+  const adapters = [...new Set(p.outs.map((st) => st.adapter))];
+  const fam = adapters.length && adapters.every((a) => a.startsWith('InMemory')) ? ', todos en memoria,'
+    : adapters.some((a) => a.startsWith('Jpa')) ? ', con JPA detrás,' : '';
+  const puertos = `${ports} ${ports === 1 ? 'puerto' : 'puertos'}`;
+  let who;
+  if (p.done.origin === 'SIM') who = 'La traza de fondo del simulador';
+  else if (info?.orderId) who = `La orden ${info.orderId}`;
+  else if (p.sim) who = `La consulta «${short(p.done.rootPort)}»`;
+  else who = `La petición «${short(p.done.rootPort)}»`;
+  const lead = p.rejected
+    ? `${who} se rechazó en el dominio${p.reason ? ` por ${p.reason}` : ''} tras tocar ${puertos} en ${total}.`
+    : `${who} tocó ${puertos}${fam} en ${total}.`;
+  setText(capEl, `${lead} Cada tramo de la cinta mide lo que tardó.`);
 }
 
-function resetStamps(pending = true) {
-  for (const key of Object.keys(stamps)) setStamp(key, { t: '—', msText: pending ? 'pendiente' : '—', on: false });
+/* ── Hexágono compacto (columnas estrechas): solo los puertos que toca la traza, sin rótulos ──
+   viewBox 300 × 190, mismos tres anillos con el centro en y = 95. Encima de la escalera, que lleva el texto. */
+const mini = document.getElementById('ring-mini');
+const M = { outer: [4, 4, 296, 186, 30], middle: [48, 26, 252, 164, 22], inner: [118, 66, 182, 124, 16], y: 95, drv: 27, inp: 84, out: 206, ad: 266, half: 5 };
+
+function miniWire(parent, pts) {
+  const poly = s('polyline', { points: pts.map((q) => q.join(',')).join(' '), class: 'r-wire-on' });
+  let len = 0;
+  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  poly.style.setProperty('--len', Math.ceil(len));
+  parent.append(poly);
+  return poly;
+}
+function miniNode(parent, x, y) {
+  const r = s('rect', { x: x - M.half, y: y - M.half, width: M.half * 2, height: M.half * 2, class: 'm-node' });
+  parent.append(r);
+  return r;
 }
 
-function stampBeat(b, p) {
-  const t0 = p.t0;
-  if (b.kind === 'drv') {
-    setStamp('in', {
-      t: clock(t0), sim: p.sim, err: techErr(p, b.step),
-      msText: b.step ? ms(b.step.durationMs) : 'SIM · sin adaptador',
-      title: b.step ? `${b.step.method} · ${b.step.adapter}` : 'Traza del simulador (muestreada 1 de cada 20)',
+function miniBuild(p) {
+  if (!mini) return;
+  mini.replaceChildren();
+  mini.classList.toggle('is-sim', p.sim);
+  const wires = s('g');
+  const nodesG = s('g');
+  const dom = s('g', { class: 'r-domain' });
+  dom.append(
+    s('polygon', { points: hexagon(M.inner), class: 'r-dom' }),
+    s('polygon', { points: hexagon([M.inner[0] - 6, M.inner[1] - 5, M.inner[2] + 6, M.inner[3] + 5, M.inner[4] + 3]), class: 'r-dom-ring' }),
+  );
+  mini.append(
+    s('polygon', { points: hexagon(M.outer), class: 'r-band' }),
+    s('polygon', { points: hexagon(M.middle), class: 'r-band r-band--dash' }),
+    wires, dom, nodesG,
+  );
+  const y = M.y;
+  const m = { dom, out: new Map() };
+  m.drv = miniNode(nodesG, M.drv, y);
+  if (p.inStep) {
+    m.inWire = miniWire(wires, [[M.drv + M.half, y], [M.inp - M.half, y]]);
+    m.inp = miniNode(nodesG, M.inp, y);
+    m.domWire = miniWire(wires, [[M.inp + M.half, y], [M.inner[0], y]]);
+  } else {
+    m.domWire = miniWire(wires, [[M.drv + M.half, y], [M.inner[0], y]]);
+  }
+  const ports = [...new Set(p.outs.map((st) => st.port))].slice(0, 8);
+  const step = ports.length > 1 ? Math.min(18, 104 / (ports.length - 1)) : 0;
+  ports.forEach((port, i) => {
+    const py = Math.round(y + (i - (ports.length - 1) / 2) * step);
+    m.out.set(port, {
+      wire: miniWire(wires, [[M.inner[2], y], [M.inner[2] + 12, y], [M.inner[2] + 12, py], [M.out - M.half, py]]),
+      node: miniNode(nodesG, M.out, py),
+      adWire: miniWire(wires, [[M.out + M.half, py], [M.ad - M.half, py]]),
+      ad: miniNode(nodesG, M.ad, py),
     });
-  } else if (b.kind === 'in') {
-    setStamp('port', { t: clock(t0 + Number(b.step.startedAtMs)), msText: ms(b.step.durationMs), sim: p.sim, err: techErr(p, b.step), title: `${b.step.port}.${b.step.method} · ${b.step.adapter}` });
-  } else if (b.kind === 'dom') {
-    const start = p.inStep ? Number(p.inStep.startedAtMs) : 0;
-    setStamp('dom', {
-      t: clock(t0 + start), sim: p.sim, err: p.rejected,
-      msText: p.rejected ? (p.reason || 'rechazada') : ms(p.done.domainMs),
-      title: p.rejected ? `El dominio rechazó la orden (${p.reason || 'error'}) en ${ms(p.done.domainMs)}` : 'domainMs = totalMs − outPortsMs',
-    });
-  } else if (b.kind === 'out') {
-    const firstOut = p.outs[0];
-    if (b.step === firstOut) {
-      setStamp('out', {
-        t: clock(t0 + Number(firstOut.startedAtMs)),
-        msText: `${ms(p.done.outPortsMs)} · ${p.outs.length} ${p.outs.length === 1 ? 'llamada' : 'llamadas'}`,
-        sim: p.sim,
-        title: `${p.outs.length} llamadas a puertos de salida; TransactionRunner no suma en outPortsMs`,
-      });
-    }
-    if (b.last) {
-      const adapters = [...new Set(p.outs.map((st) => st.adapter))];
-      const slow = p.outs.reduce((m, st) => (Number(st.durationMs) > Number(m.durationMs) ? st : m), p.outs[0]);
-      const family = adapters.every((a) => a.startsWith('InMemory')) ? 'InMemory' : adapters.some((a) => a.startsWith('Jpa')) ? 'JPA' : 'mixto';
-      setStamp('driven', {
-        t: clock(t0 + Math.max(...p.outs.map((st) => Number(st.startedAtMs) + Number(st.durationMs)))),
-        msText: `${adapters.length} ${adapters.length === 1 ? 'adaptador' : 'adaptadores'}`,
-        sim: p.sim,
-        err: !p.rejected && p.outs.some((st) => st.outcome === 'ERROR'),
-        title: `Adaptadores ${family}: ${adapters.join(', ')}. El más lento: ${slow.adapter} (${ms(slow.durationMs)})`,
-      });
-    }
+  });
+  mini._m = m;
+}
+
+function miniBeat(b, p) {
+  const m = mini?._m;
+  if (!m) return;
+  const on = (el, err = false) => { if (!el) return; el.classList.add('on'); el.classList.toggle('err', err); };
+  if (b.kind === 'drv') on(m.drv, techErr(p, b.step));
+  else if (b.kind === 'in') { light(m.inWire); on(m.inp, techErr(p, b.step)); }
+  else if (b.kind === 'dom') { light(m.domWire); m.dom.classList.add('on'); m.dom.classList.toggle('err', p.rejected); }
+  else if (b.kind === 'out') {
+    const o = m.out.get(b.step.port);
+    if (!o || o.node.classList.contains('on')) return;
+    light(o.wire); on(o.node, b.agg.err && !p.rejected);
+    light(o.adWire); on(o.ad, b.agg.err && !p.rejected);
   }
 }
 
@@ -407,20 +459,29 @@ function play(trace, mine) {
   p.t0 = occurred - Number(p.done.adapterMs || p.done.totalMs || 0);
   p.gap = Math.max(45, Math.min(150, 1100 / p.beats.length));
 
+  p.traceId = trace.id;
   resetVisual();
-  resetStamps();
   svg.classList.toggle('is-sim', p.sim);
   buildLadder(p);
+  miniBuild(p);
   current = trace;
   currentPlan = p;
   lastTrace = { ...p, mine, traceId: trace.id };
 
   header(trace, p, mine);
+  caption(p);
 
+  emit('trace:start', { traceId: trace.id, sim: p.sim, mine });
+  const end = () => emit('trace:end', {
+    traceId: trace.id, sim: p.sim, mine, rejected: p.rejected, reason: p.reason,
+    origin: p.done.origin, rootPort: p.done.rootPort, totalMs: Number(p.done.adapterMs || p.done.totalMs), at: clock(occurred),
+  });
   if (state.reducedMotion) {
     p.beats.forEach((b, i) => applyBeat(b, p, i));
+    end();
   } else {
     p.beats.forEach((b, i) => { timers.push(setTimeout(() => applyBeat(b, p, i), i * p.gap)); });
+    timers.push(setTimeout(end, p.beats.length * p.gap));
   }
   emit('trace', lastTrace);
 }
@@ -460,7 +521,6 @@ on('order-result', ({ requestId, order, problem, replayed }) => {
       lastTrace.reason = problem.code;
       if (currentPlan) currentPlan.reason = problem.code;
       if (svg._dom.classList.contains('on')) setText(svg._dom._.why, problem.code);
-      if (stamps.dom.classList.contains('on')) setText(stamps.dom.querySelector('.st__ms'), problem.code);
       emit('trace', lastTrace);
     }
   }
@@ -469,6 +529,7 @@ on('order-result', ({ requestId, order, problem, replayed }) => {
   if (current?.id === requestId) {
     setText(idEl, order?.id ? ` · ${order.id}` : '');
     setText(sumEl, text);
+    if (currentPlan) caption(currentPlan);
   }
 });
 
@@ -501,7 +562,6 @@ on('sse:trace.completed', ({ payload: p, occurredAt }) => {
 simToggle.addEventListener('change', () => {
   if (!simToggle.checked && current && isBackground(current.completed, current.steps)) {
     resetVisual();
-    resetStamps(false);
     setText(sumEl, 'Trazas de fondo ocultas: solo se muestran órdenes y caos.');
   }
 });
@@ -511,4 +571,3 @@ on('reset', () => { orderInfo.clear(); });
 export const getLastTrace = () => lastTrace;
 
 build();
-resetStamps(false);

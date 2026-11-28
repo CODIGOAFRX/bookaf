@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-28T19:14:05.143Z",
         "reason": "user confirmed: eligió en la ronda de decisión la tarjeta «Parqué de corros» con el suelo #EDEBE6 en su paleta; fijado en el contrato de dirección"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "bookaf-bootstrap/src/main/resources/static/index.html"
+        ],
+        "createdAt": "2026-11-28T23:11:21.745Z",
+        "reason": "contrato de dirección «Cinta de cotizaciones» (surfaces/trap-…efa59d81.md): «Retícula de columnas visible en filetes de 1 px»; el gradiente repetido es esa retícula, no rayas decorativas"
       }
     ]
   }

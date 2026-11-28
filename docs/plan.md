@@ -39,3 +39,10 @@ El contrato que manda es [arquitectura.md](arquitectura.md).
 | 4.2 | Repo público en GitHub (CODIGOAFRX/bookaf) y demo en `pedrogomez.dev/proyecto/bookaf` con Cloudflare Containers (`worker/`) | ✅ (probada en vivo: página, API, SSE y consola sin errores) |
 
 Queda como está: los tests de dominio sin jqwik tardan 0,44 s, por el arranque en frío de JUnit (no llegan a los 300 ms).
+
+## Fase 5 · Rediseño «Cinta de cotizaciones»
+| # | Tarea | Estado |
+|---|---|---|
+| 5.1 | El usuario rechaza «Parqué de corros» (demasiado parecido a PayAF) y pide algo minimalista en la línea de la web de Claude y la de Jev (typesafe.ai). Elige «Cinta de cotizaciones» (seed:835fe2909a066654) en la página de decisión de impeccable | ✅ |
+| 5.2 | Rediseño del front: marfil y tinta, la arcilla como única señal, cinta con escala log de latencias, hexágono a línea, retícula de 120 px, primer pliegue aligerado | ✅ (revisión final: dos rondas de arreglos; el último veredicto deja abierta solo la duda de un tramo cortado en el borde derecho, que parece la entrada animada) |
+| 5.3 | DESIGN.md y `.impeccable/design.json` reescritos desde el build; redespliegue en Cloudflare | ✅ |

@@ -11,3 +11,7 @@ node_modules/
 *.log
 .impeccable/hook.cache.json
 .claude/skills/
+.impeccable/reference/
+.impeccable/brief-body.md
+.impeccable/payload-direction.json
+.impeccable/review/

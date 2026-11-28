@@ -183,7 +183,7 @@ async function submit(body, key, { label } = {}) {
     const replayed = res.headers.get('Idempotent-Replayed') === 'true';
     lastSent = { body, key };
     showOk(res, replayed, key, label);
-    emit('order-result', { requestId: res.requestId, order: res.data.order, replayed });
+    emit('order-result', { requestId: res.requestId, order: res.data.order, trades: res.data.trades, replayed });
     emit('my-order', { order: res.data.order, trades: res.data.trades, replayed, key });
     keyEl.value = newKey(); // la siguiente orden no debe repetir clave por accidente (tampoco tras una repetición)
     refreshAccounts();
@@ -350,6 +350,8 @@ const PRESETS = {
     }
     const { body, key } = lastSent;
     fillForm(body, key);
+    // La clave repetida es justo lo que este preset enseña: se despliegan las opciones avanzadas para verla.
+    document.getElementById('adv').open = true;
     await submit(body, key, { label: `Reenvío idéntico con la clave ${key}.` });
   },
 };

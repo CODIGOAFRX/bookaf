@@ -1,38 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T19:47:20Z",
+  "generatedAt": "2026-11-28T23:30:35Z",
   "title": "Design System: BookAF",
   "extensions": {
     "colorMeta": {
       "suelo": {
         "role": "neutral",
-        "displayName": "Suelo de parqué",
-        "canonical": "#EDEBE6",
-        "oklch": "oklch(94.0% 0.007 88.6)",
+        "displayName": "Suelo marfil",
+        "canonical": "#F5F4EE",
+        "oklch": "oklch(96.6% 0.008 98.9)",
         "tonalRamp": [
           "#0B0B0A",
-          "#262523",
-          "#43423F",
-          "#62615E",
-          "#84827E",
-          "#A6A5A1",
-          "#CAC9C6",
-          "#EFEEEC"
-        ]
-      },
-      "panel": {
-        "role": "neutral",
-        "displayName": "Panel",
-        "canonical": "#F7F6F2",
-        "oklch": "oklch(97.3% 0.005 95.1)",
-        "tonalRamp": [
-          "#0B0B0A",
-          "#252524",
-          "#424240",
-          "#62615E",
-          "#83827F",
+          "#252523",
+          "#42423F",
+          "#62615D",
+          "#83827E",
           "#A6A5A2",
-          "#CAC9C7",
+          "#C9C9C7",
           "#EFEEED"
         ]
       },
@@ -55,510 +39,427 @@
       "tinta": {
         "role": "neutral",
         "displayName": "Tinta",
-        "canonical": "#16181D",
-        "oklch": "oklch(20.9% 0.010 268.2)",
+        "canonical": "#141413",
+        "oklch": "oklch(19.1% 0.002 106.6)",
         "tonalRamp": [
-          "#0B0B0C",
-          "#242527",
-          "#404246",
-          "#5F6166",
-          "#808289",
-          "#A3A5AA",
-          "#C7C9CD",
-          "#EDEEF1"
+          "#0B0B0B",
+          "#252525",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#A5A5A4",
+          "#C9C9C8",
+          "#EEEEEE"
         ]
       },
       "tinta-2": {
         "role": "neutral",
         "displayName": "Tinta segunda",
-        "canonical": "#2A2D34",
-        "oklch": "oklch(29.7% 0.013 267.1)",
+        "canonical": "#2B2B29",
+        "oklch": "oklch(28.8% 0.004 106.6)",
         "tonalRamp": [
-          "#0A0B0D",
-          "#242528",
-          "#404247",
-          "#5E6168",
-          "#7F828B",
-          "#A2A5AC",
-          "#C7C9CF",
-          "#EDEEF2"
+          "#0B0B0B",
+          "#252524",
+          "#424241",
+          "#61615F",
+          "#828280",
+          "#A5A5A3",
+          "#C9C9C8",
+          "#EEEEEE"
         ]
       },
-      "amarillo": {
-        "role": "primary",
-        "displayName": "Amarillo de parqué",
-        "canonical": "#F2C230",
-        "oklch": "oklch(83.4% 0.158 89.0)",
+      "salvia": {
+        "role": "secondary",
+        "displayName": "Salvia de cinta",
+        "canonical": "#ABBAB9",
+        "oklch": "oklch(77.7% 0.017 192.0)",
         "tonalRamp": [
-          "#120A00",
-          "#332200",
-          "#573D00",
-          "#7F5B00",
-          "#A87B00",
-          "#C5A038",
-          "#E2C67F",
-          "#FFEDBC"
+          "#090C0C",
+          "#222626",
+          "#3C4443",
+          "#586463",
+          "#798584",
+          "#9EA7A7",
+          "#C5CACA",
+          "#EBEFEF"
         ]
       },
-      "amarillo-claro": {
+      "arcilla": {
         "role": "primary",
-        "displayName": "Amarillo pálido",
-        "canonical": "#F8E3A1",
-        "oklch": "oklch(91.8% 0.087 92.5)",
+        "displayName": "Arcilla",
+        "canonical": "#D97757",
+        "oklch": "oklch(67.2% 0.131 38.8)",
         "tonalRamp": [
-          "#0E0B03",
-          "#2C240E",
-          "#4C411D",
-          "#6F602E",
-          "#948142",
-          "#B4A473",
-          "#D5C9A3",
-          "#F7EED4"
+          "#160603",
+          "#391C13",
+          "#653120",
+          "#96472C",
+          "#BC684D",
+          "#D29480",
+          "#E6BFB3",
+          "#FFE8DF"
         ]
       },
-      "amarillo-texto": {
+      "arcilla-texto": {
         "role": "primary",
-        "displayName": "Amarillo de texto",
-        "canonical": "#6E5600",
-        "oklch": "oklch(46.5% 0.095 89.9)",
+        "displayName": "Arcilla oscurecida",
+        "canonical": "#A9512F",
+        "oklch": "oklch(53.8% 0.125 40.9)",
         "tonalRamp": [
-          "#0F0B02",
-          "#2D240B",
-          "#4E4018",
-          "#725F27",
-          "#98803A",
-          "#B8A36D",
-          "#D8C89F",
-          "#F9EED1"
+          "#160603",
+          "#381D13",
+          "#64321F",
+          "#94492C",
+          "#B96A4D",
+          "#D09580",
+          "#E4C0B3",
+          "#FFE8DF"
+        ]
+      },
+      "arcilla-velo": {
+        "role": "primary",
+        "displayName": "Arcilla rebajada",
+        "canonical": "#F0D3C6",
+        "oklch": "oklch(88.8% 0.037 45.6)",
+        "tonalRamp": [
+          "#0F0A08",
+          "#2B2320",
+          "#4D3E38",
+          "#715C52",
+          "#947D72",
+          "#B2A199",
+          "#D1C7C2",
+          "#F4EDE9"
         ]
       },
       "linea": {
         "role": "neutral",
-        "displayName": "Filete",
-        "canonical": "#D3CFC6",
-        "oklch": "oklch(85.5% 0.013 86.8)",
-        "tonalRamp": [
-          "#0C0B0A",
-          "#262522",
-          "#44423D",
-          "#64615A",
-          "#86827A",
-          "#A8A59E",
-          "#CBC9C3",
-          "#F0EEEA"
-        ]
-      },
-      "linea-fuerte": {
-        "role": "neutral",
-        "displayName": "Filete fuerte",
-        "canonical": "#B4AFA4",
-        "oklch": "oklch(75.5% 0.016 86.4)",
-        "tonalRamp": [
-          "#0C0B09",
-          "#272521",
-          "#44423C",
-          "#656159",
-          "#878278",
-          "#A9A59C",
-          "#CCC9C2",
-          "#F0EEE9"
-        ]
-      },
-      "suave": {
-        "role": "neutral",
-        "displayName": "Suave",
-        "canonical": "#55575F",
-        "oklch": "oklch(45.8% 0.013 274.7)",
-        "tonalRamp": [
-          "#0B0B0D",
-          "#242528",
-          "#404247",
-          "#5F6168",
-          "#80828A",
-          "#A3A5AC",
-          "#C7C9CE",
-          "#EDEEF2"
-        ]
-      },
-      "debil": {
-        "role": "neutral",
-        "displayName": "Débil",
-        "canonical": "#6A6C73",
-        "oklch": "oklch(53.2% 0.011 273.2)",
-        "tonalRamp": [
-          "#0B0B0C",
-          "#242527",
-          "#414246",
-          "#5F6167",
-          "#808289",
-          "#A3A5AB",
-          "#C7C9CE",
-          "#EDEEF2"
-        ]
-      },
-      "sobre-oscuro": {
-        "role": "neutral",
-        "displayName": "Sobre oscuro",
-        "canonical": "#EDEBE6",
-        "oklch": "oklch(94.0% 0.007 88.6)",
+        "displayName": "Filete de retícula",
+        "canonical": "#DEDCD3",
+        "oklch": "oklch(89.4% 0.012 96.4)",
         "tonalRamp": [
           "#0B0B0A",
           "#262523",
-          "#43423F",
-          "#62615E",
-          "#84827E",
-          "#A6A5A1",
+          "#43423E",
+          "#63615A",
+          "#84827B",
+          "#A6A5A0",
           "#CAC9C6",
           "#EFEEEC"
         ]
       },
-      "sobre-oscuro-2": {
+      "linea-campo": {
         "role": "neutral",
-        "displayName": "Sobre oscuro secundario",
-        "canonical": "#B9BAC0",
-        "oklch": "oklch(79.0% 0.008 278.6)",
+        "displayName": "Filete de campo",
+        "canonical": "#8A8880",
+        "oklch": "oklch(62.6% 0.012 95.3)",
         "tonalRamp": [
-          "#0B0B0C",
-          "#252527",
-          "#414245",
-          "#606165",
-          "#818287",
-          "#A4A5A9",
-          "#C8C9CC",
-          "#EEEEF1"
+          "#0B0B0A",
+          "#262523",
+          "#43423E",
+          "#63615B",
+          "#84827B",
+          "#A6A5A0",
+          "#CAC9C6",
+          "#EFEEEC"
+        ]
+      },
+      "suave": {
+        "role": "neutral",
+        "displayName": "Texto suave",
+        "canonical": "#6B6A64",
+        "oklch": "oklch(52.3% 0.009 99.0)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#43423F",
+          "#62615C",
+          "#83827D",
+          "#A6A5A1",
+          "#C9C9C7",
+          "#EFEEED"
+        ]
+      },
+      "sobre-tinta": {
+        "role": "neutral",
+        "displayName": "Sobre tinta",
+        "canonical": "#F5F4EE",
+        "oklch": "oklch(96.6% 0.008 98.9)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#42423F",
+          "#62615D",
+          "#83827E",
+          "#A6A5A2",
+          "#C9C9C7",
+          "#EFEEED"
+        ]
+      },
+      "sobre-tinta-2": {
+        "role": "neutral",
+        "displayName": "Sobre tinta, secundario",
+        "canonical": "#B9B7AE",
+        "oklch": "oklch(77.8% 0.013 96.5)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262523",
+          "#43423D",
+          "#63615A",
+          "#84827B",
+          "#A6A5A0",
+          "#CAC9C6",
+          "#EFEEEC"
         ]
       },
       "fallo": {
-        "role": "tertiary",
+        "role": "error",
         "displayName": "Fallo",
-        "canonical": "#B3261E",
-        "oklch": "oklch(50.1% 0.178 28.7)",
+        "canonical": "#A8321E",
+        "oklch": "oklch(49.3% 0.158 32.1)",
         "tonalRamp": [
-          "#1A0302",
-          "#44110D",
-          "#72231C",
-          "#A4362C",
-          "#D74D40",
-          "#F17F71",
-          "#FFAEA1",
-          "#FFDDD2"
+          "#190503",
+          "#3C1912",
+          "#6C2A1E",
+          "#A03C2A",
+          "#C75F4B",
+          "#DB8E7E",
+          "#ECBCB2",
+          "#FFE6DE"
         ]
       },
-      "fallo-sobre-oscuro": {
-        "role": "tertiary",
-        "displayName": "Fallo sobre oscuro",
-        "canonical": "#FFB4AB",
-        "oklch": "oklch(83.8% 0.089 26.8)",
+      "fallo-claro": {
+        "role": "error",
+        "displayName": "Fallo sobre tinta",
+        "canonical": "#F2B8A4",
+        "oklch": "oklch(83.0% 0.073 39.9)",
         "tonalRamp": [
-          "#130806",
-          "#361D1B",
-          "#5C3632",
-          "#86504B",
-          "#B16D66",
-          "#CE948D",
-          "#EBBCB6",
-          "#FFE6E1"
-        ]
-      },
-      "senal-viva": {
-        "role": "tertiary",
-        "displayName": "Señal viva",
-        "canonical": "#4FBF7F",
-        "oklch": "oklch(72.3% 0.139 155.4)",
-        "tonalRamp": [
-          "#010F05",
-          "#032D17",
-          "#094F2D",
-          "#127444",
-          "#229A5D",
-          "#67BA87",
-          "#9DDAB2",
-          "#D1FBDE"
-        ]
-      },
-      "corro-anillo-exterior": {
-        "role": "neutral",
-        "displayName": "Anillo exterior del corro",
-        "canonical": "#E2DED5",
-        "oklch": "oklch(90.1% 0.013 86.8)",
-        "tonalRamp": [
-          "#0C0B0A",
-          "#262522",
-          "#44423D",
-          "#64615B",
-          "#86827A",
-          "#A8A59E",
-          "#CBC9C3",
-          "#F0EEEA"
-        ]
-      },
-      "corro-anillo-medio": {
-        "role": "neutral",
-        "displayName": "Anillo medio del corro",
-        "canonical": "#D6D1C6",
-        "oklch": "oklch(86.2% 0.016 86.4)",
-        "tonalRamp": [
-          "#0C0B09",
-          "#262521",
-          "#44423C",
-          "#646159",
-          "#868278",
-          "#A8A59C",
-          "#CCC9C2",
-          "#F0EEEA"
+          "#120906",
+          "#31211B",
+          "#573A30",
+          "#815545",
+          "#A47665",
+          "#BF9C90",
+          "#D9C4BC",
+          "#FAEBE5"
         ]
       },
       "j-demo1": {
-        "role": "jacket",
-        "displayName": "Chaqueta DEMO-1 · azul real",
-        "canonical": "#1F4FBF",
-        "oklch": "oklch(46.8% 0.184 263.4)",
+        "role": "data",
+        "displayName": "Cuenta demo-1",
+        "canonical": "#141413",
+        "oklch": "oklch(19.1% 0.002 106.6)",
         "tonalRamp": [
-          "#030A1E",
-          "#0F224C",
-          "#203E7F",
-          "#325BB6",
-          "#477BED",
-          "#74A2FF",
-          "#A3C9FF",
-          "#D4EFFF"
+          "#0B0B0B",
+          "#252525",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#A5A5A4",
+          "#C9C9C8",
+          "#EEEEEE"
         ]
       },
       "j-demo2": {
-        "role": "jacket",
-        "displayName": "Chaqueta DEMO-2 · petróleo",
-        "canonical": "#2A7F8F",
-        "oklch": "oklch(55.3% 0.082 212.7)",
+        "role": "data",
+        "displayName": "Cuenta demo-2",
+        "canonical": "#5A6463",
+        "oklch": "oklch(49.4% 0.012 189.5)",
         "tonalRamp": [
-          "#020D10",
-          "#0C2A2F",
-          "#1B4952",
-          "#2B6B78",
-          "#3E8F9F",
-          "#73B0BE",
-          "#A4D2DD",
-          "#D5F5FC"
+          "#0A0C0B",
+          "#232625",
+          "#3E4343",
+          "#5B6362",
+          "#7B8484",
+          "#A0A7A6",
+          "#C6CACA",
+          "#ECEFEF"
         ]
       },
       "j-demo3": {
-        "role": "jacket",
-        "displayName": "Chaqueta DEMO-3 · ocre",
-        "canonical": "#8A6A2F",
-        "oklch": "oklch(54.4% 0.087 80.4)",
+        "role": "data",
+        "displayName": "Cuenta demo-3",
+        "canonical": "#8B7F66",
+        "oklch": "oklch(60.0% 0.039 85.3)",
         "tonalRamp": [
-          "#100A03",
-          "#2F230E",
-          "#513F1E",
-          "#765D2F",
-          "#9D7D43",
-          "#BCA173",
-          "#DBC6A3",
-          "#FBEDD4"
+          "#0D0B07",
+          "#28251D",
+          "#484133",
+          "#6A604B",
+          "#8C816B",
+          "#ACA494",
+          "#CDC9BF",
+          "#F1EEE7"
         ]
       },
       "j-mm1": {
-        "role": "jacket",
-        "displayName": "Chaqueta MM-1 · verde",
-        "canonical": "#2E8B57",
-        "oklch": "oklch(56.9% 0.119 154.9)",
+        "role": "data",
+        "displayName": "Creador de mercado 1",
+        "canonical": "#ABBAB9",
+        "oklch": "oklch(77.7% 0.017 192.0)",
         "tonalRamp": [
-          "#020F06",
-          "#0C2C19",
-          "#1A4D30",
-          "#2A7148",
-          "#3D9762",
-          "#73B78B",
-          "#A4D8B5",
-          "#D5F9E0"
+          "#090C0C",
+          "#222626",
+          "#3C4443",
+          "#586463",
+          "#798584",
+          "#9EA7A7",
+          "#C5CACA",
+          "#EBEFEF"
         ]
       },
       "j-mm2": {
-        "role": "jacket",
-        "displayName": "Chaqueta MM-2 · granate",
-        "canonical": "#8C2F39",
-        "oklch": "oklch(44.5% 0.126 17.6)",
+        "role": "data",
+        "displayName": "Creador de mercado 2",
+        "canonical": "#7D8C8B",
+        "oklch": "oklch(62.8% 0.017 191.8)",
         "tonalRamp": [
-          "#160607",
-          "#3C191B",
-          "#662E32",
-          "#93464B",
-          "#C16066",
-          "#DD8B8E",
-          "#F7B6B7",
-          "#FFE1E1"
+          "#090C0C",
+          "#222626",
+          "#3C4443",
+          "#586463",
+          "#788585",
+          "#9EA7A7",
+          "#C5CACA",
+          "#EBEFEF"
         ]
       },
       "j-chaos": {
-        "role": "jacket",
-        "displayName": "Chaqueta CHAOS-1 · rojo",
-        "canonical": "#C8372D",
-        "oklch": "oklch(55.5% 0.184 28.5)",
+        "role": "data",
+        "displayName": "Cuenta de caos",
+        "canonical": "#6E3B2E",
+        "oklch": "oklch(41.3% 0.075 35.2)",
         "tonalRamp": [
-          "#1B0302",
-          "#44100C",
-          "#73221B",
-          "#A6342B",
-          "#DA4A3E",
-          "#F37E6F",
-          "#FFADA0",
-          "#FFDCD2"
+          "#120806",
+          "#31201C",
+          "#583931",
+          "#825447",
+          "#A67467",
+          "#C09B91",
+          "#DAC3BD",
+          "#FBEAE6"
         ]
       },
       "j-house": {
-        "role": "jacket",
-        "displayName": "Chaqueta HOUSE · tinta",
-        "canonical": "#16181D",
-        "oklch": "oklch(20.9% 0.010 268.2)",
+        "role": "data",
+        "displayName": "Cuenta de la casa",
+        "canonical": "#3F4A49",
+        "oklch": "oklch(39.9% 0.014 189.9)",
         "tonalRamp": [
-          "#0B0B0C",
-          "#242527",
-          "#404246",
-          "#5F6166",
-          "#808289",
-          "#A3A5AA",
-          "#C7C9CD",
-          "#EDEEF1"
+          "#0A0C0B",
+          "#222626",
+          "#3D4443",
+          "#5A6463",
+          "#7A8584",
+          "#9FA7A6",
+          "#C5CACA",
+          "#ECEFEF"
         ]
       },
       "j-system": {
-        "role": "jacket",
-        "displayName": "Chaqueta SYSTEM · gris",
-        "canonical": "#8B8D94",
-        "oklch": "oklch(64.4% 0.011 273.3)",
+        "role": "data",
+        "displayName": "Cuenta del sistema",
+        "canonical": "#B9B7AE",
+        "oklch": "oklch(77.8% 0.013 96.5)",
         "tonalRamp": [
-          "#0B0B0C",
-          "#242527",
-          "#414246",
-          "#5F6166",
-          "#808289",
-          "#A3A5AA",
-          "#C8C9CD",
-          "#EDEEF1"
+          "#0B0B0A",
+          "#262523",
+          "#43423D",
+          "#63615A",
+          "#84827B",
+          "#A6A5A0",
+          "#CAC9C6",
+          "#EFEEEC"
         ]
       },
       "j-mixto": {
-        "role": "jacket",
-        "displayName": "Chaqueta mixta",
-        "canonical": "#A9A59C",
-        "oklch": "oklch(72.3% 0.014 86.8)",
+        "role": "data",
+        "displayName": "Nivel mixto",
+        "canonical": "#DEDCD3",
+        "oklch": "oklch(89.4% 0.012 96.4)",
         "tonalRamp": [
-          "#0C0B0A",
-          "#262522",
-          "#44423D",
-          "#64615A",
-          "#868279",
-          "#A8A59E",
-          "#CBC9C3",
-          "#F0EEEA"
+          "#0B0B0A",
+          "#262523",
+          "#43423E",
+          "#63615A",
+          "#84827B",
+          "#A6A5A0",
+          "#CAC9C6",
+          "#EFEEEC"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Último precio",
-        "purpose": "La cifra más grande de la pantalla; 24 px en escritorio bajo."
+        "displayName": "Precio",
+        "purpose": "Último precio del libro, hasta 120 px, ajustado al contenedor."
+      },
+      "headline": {
+        "displayName": "Total",
+        "purpose": "Total de integridad del ledger."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Títulos de las afirmaciones de «Cómo funciona»."
       },
       "brand": {
         "displayName": "Marca",
-        "purpose": "Solo «BookAF», con «AF» en amarillo."
-      },
-      "headline": {
-        "displayName": "Cabecera de sección",
-        "purpose": "Ficha de orden, Libro, El corro y el botón Enviar; mayúsculas."
-      },
-      "title": {
-        "displayName": "Cabecera de bloque",
-        "purpose": "Bloques y grupos dentro de una sección; mayúsculas."
+        "purpose": "La marca en la barra superior."
       },
       "body": {
         "displayName": "Interfaz",
-        "purpose": "Todo el texto de interfaz, con tabular-nums."
+        "purpose": "Texto de interfaz, presets, pestañas y botones."
+      },
+      "numeric": {
+        "displayName": "Cifra",
+        "purpose": "Toda cifra, sello, ms, ticker e identificador."
       },
       "label": {
-        "displayName": "Etiqueta",
-        "purpose": "Etiquetas de campo y de cartera."
+        "displayName": "Cabecera",
+        "purpose": "Cabeceras de sección y de tabla y placas de estado, en mayúsculas."
       },
-      "number": {
-        "displayName": "Cifra",
-        "purpose": "Precios, cantidades, ms, horas, claves e identificadores."
-      },
-      "plate": {
-        "displayName": "Placa",
-        "purpose": "Placas de estado, sellos, cabeceras de tabla y nodos del corro; mayúsculas."
+      "caption": {
+        "displayName": "Pie",
+        "purpose": "Solo los pies explicativos, en itálica."
       }
     },
     "shadows": [
       {
-        "name": "halo-foco",
-        "value": "outline: 2px solid #16181D; outline-offset: 2px; box-shadow: 0 0 0 5px #F2C230",
-        "purpose": "Foco de teclado en toda la interfaz clara; en la barra oscura, contorno amarillo sin halo."
+        "name": "anillo-fallo",
+        "value": "inset 0 0 0 1px #A8321E",
+        "purpose": "Borde interior de bloques y campos en error; no es elevación."
       },
       {
-        "name": "contorno-error",
-        "value": "inset 0 0 0 1.5px #B3261E",
-        "purpose": "Placa de error de la API; trazo interior, no elevación."
+        "name": "anillo-fondo",
+        "value": "inset 0 0 0 1px rgb(20 20 19 / .55)",
+        "purpose": "Tramos de la cinta de trazas de fondo, sin relleno."
       },
       {
-        "name": "contorno-campo-error",
-        "value": "inset 0 0 0 1px #B3261E",
-        "purpose": "Doble borde del campo inválido."
+        "name": "anillo-punto",
+        "value": "inset 0 0 0 1.5px #6B6A64",
+        "purpose": "Punto de estado vacío en la barra superior."
       }
     ],
     "motion": [
       {
+        "name": "paso",
+        "value": "steps(2, end) 180ms",
+        "purpose": "Cambios de la traza: barras del libro, cables del hexágono y empuje de la cinta, en dos saltos de 90 ms."
+      },
+      {
         "name": "ease-out",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Única curva para lo que se mueve: pulsación, cables, barras, sellos, destello."
+        "purpose": "Encogimiento al pulsar (scale .97–.98, 160 ms)."
       },
       {
-        "name": "press",
-        "value": "transform: scale(.97–.98) 160ms ease-out",
-        "purpose": "Pulsación de botones y presets; se anula con movimiento reducido."
+        "name": "color",
+        "value": "150ms ease",
+        "purpose": "Hover de color en botones, pestañas y etiquetas."
       },
       {
-        "name": "color-state",
-        "value": "120–150ms ease",
-        "purpose": "Cambios de color de hover, pestañas y segmentado."
-      },
-      {
-        "name": "corro-beat-gap",
-        "value": "clamp(45ms, 1100ms / golpes, 150ms)",
-        "purpose": "Hueco entre escalones del descenso; descenso de ~1,5 s como máximo."
-      },
-      {
-        "name": "corro-adapter-delay",
-        "value": "min(70ms, gap / 2)",
-        "purpose": "Retraso del adaptador driven tras su puerto."
-      },
-      {
-        "name": "corro-wire",
-        "value": "stroke-dashoffset 160ms ease-out",
-        "purpose": "El cable amarillo crece hasta el escalón encendido."
-      },
-      {
-        "name": "corro-ms-fade",
-        "value": "opacity 140ms ease",
-        "purpose": "Aparición de los ms estampados."
-      },
-      {
-        "name": "depth-bar",
-        "value": "transform: scaleX 180ms ease-out",
-        "purpose": "Barra de profundidad del libro (escala fija de 100 títulos)."
-      },
-      {
-        "name": "match-flash",
-        "value": "background rgb(242 194 48 / .95) → 0, 650ms ease-out (450ms reducido), máx. 1 por fila cada 350ms",
-        "purpose": "Destello del nivel que casa y del último precio."
-      },
-      {
-        "name": "ledger-new",
-        "value": "background #F8E3A1 → transparente, 1.2s ease-out",
-        "purpose": "Entrada de asientos nuevos."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "prefers-reduced-motion: reduce",
-        "purpose": "Sin escalas ni cables o barras que crecen; el corro aplica todos los golpes a la vez; los colores se quedan."
+        "name": "asiento-nuevo",
+        "value": "720ms steps(2, end)",
+        "purpose": "Destello en arcilla rebajada de un asiento nuevo del ledger."
       }
     ],
     "breakpoints": [
@@ -568,166 +469,186 @@
       },
       {
         "name": "tableta",
-        "value": "900px–1199px (o menos de 760px de alto)"
+        "value": "900px–1199.98px"
       },
       {
         "name": "barra-dos-filas",
-        "value": "900px–1399.98px"
+        "value": "900px–1359.98px"
       },
       {
-        "name": "escritorio-una-pantalla",
-        "value": "min-width: 1200px and min-height: 760px"
+        "name": "escritorio",
+        "value": "min-width: 1200px"
       },
       {
-        "name": "escritorio-bajo",
-        "value": "min-height 760px–879.98px a partir de 1200px"
-      },
-      {
-        "name": "corro-svg",
-        "value": "@container min-width: 520px"
+        "name": "hexagono-escalera",
+        "value": "@container max-width: 439.98px"
       }
-    ]
+    ],
+    "grid": {
+      "column": "120px",
+      "rule": "1px rgb(20 20 19 / .045)",
+      "desktopColumns": "360px 480px 1fr"
+    },
+    "tapeScale": {
+      "formula": "ancho = K · log2(1 + ms / 0,01)",
+      "K": {
+        "escritorio": "22px",
+        "movil": "14px"
+      },
+      "minWidth": "3px",
+      "marks": [
+        "0,01",
+        "0,1",
+        "1",
+        "10"
+      ]
+    }
   },
   "components": [
     {
-      "name": "Enviar orden",
+      "name": "Botón primario",
       "kind": "button",
-      "refersTo": "button-send",
-      "description": "Acción principal de la ficha: amarillo de sistema, placa condensada e importe en mono.",
-      "html": "<button class=\"ds-send\"><span>Enviar compra</span><span class=\"ds-send__amt\">≈ 6.012,00 €</span></button>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-send{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:4px 16px;border:0;border-radius:var(--r);background:var(--amarillo);color:var(--tinta);font:700 15px var(--plate);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .16s var(--ease-out),filter .15s ease}.ds-send__amt{font:600 13px var(--num);letter-spacing:0;text-transform:none}.ds-send__amt::before{content:'· '}.ds-send:hover{filter:brightness(.96)}.ds-send:active{transform:scale(.98)}.ds-send:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 5px var(--amarillo);}"
+      "refersTo": "button-primary",
+      "description": "«Enviar orden»: la acción primaria, bloque en tinta con el importe en mono.",
+      "html": "<button class=\"ds-send\"><span>Enviar orden</span><span class=\"ds-send__amt\">· 1.482,50 €</span></button>",
+      "css": ".ds-send { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:4px 12px; border:0; border-radius:0; background:var(--tinta, #141413); color:var(--sobre-tinta, #F5F4EE); font:500 15px var(--ui, \"Schibsted Grotesk\", system-ui, sans-serif); letter-spacing:-.005em; cursor:pointer; transition: transform .16s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color .15s ease; } .ds-send__amt { font:400 13.5px var(--num, \"JetBrains Mono\", ui-monospace, monospace); font-variant-numeric:tabular-nums; } .ds-send:hover { background:var(--tinta-2, #2B2B29); } .ds-send:active { transform:scale(.98); } .ds-send:focus-visible { outline: 2px solid var(--arcilla-texto, #A9512F); outline-offset: 2px; }"
     },
     {
-      "name": "Preset",
-      "kind": "button",
-      "refersTo": "button-preset",
-      "description": "Fila de acción de un clic; la siguiente del recorrido lleva contorno amarillo y la placa «siguiente».",
-      "html": "<div class=\"ds-pres\"><button class=\"ds-pre\"><span class=\"ds-pre__n\">1</span><span class=\"ds-pre__t\">Orden Limit normal</span></button><button class=\"ds-pre is-next\"><span class=\"ds-pre__n\">2</span><span class=\"ds-pre__t\">Market que barre 3 niveles</span><span class=\"ds-pre__next\">siguiente</span></button></div>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-pres{display:grid;gap:5px;width:300px}.ds-pre{display:flex;align-items:center;gap:10px;min-height:32px;padding:0 10px;border:1px solid #CFCABF;background:var(--papel);border-radius:var(--r);font:500 12.5px var(--ui);color:var(--tinta);text-align:left;cursor:pointer;transition:transform .16s var(--ease-out),border-color .15s ease}.ds-pre__n{font:600 11px var(--num);color:var(--suave);width:12px}.ds-pre__t{flex:1}.ds-pre__next{font:600 10.5px/1 var(--plate);letter-spacing:.1em;text-transform:uppercase;color:var(--amarillo-texto)}.ds-pre.is-next{outline:2px solid var(--amarillo);outline-offset:-2px}.ds-pre:hover{border-color:var(--tinta)}.ds-pre:active{transform:scale(.98)}.ds-pre:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 5px var(--amarillo);}"
-    },
-    {
-      "name": "Botón fantasma",
+      "name": "Botón secundario",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Acción secundaria con borde de tinta: nueva clave, pausar el log, provocar una prueba.",
+      "description": "Acción secundaria: filete de tinta de 1 px, fondo transparente.",
       "html": "<button class=\"ds-ghost\">Nueva clave</button>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-ghost{height:32px;padding:0 10px;border:1px solid var(--tinta);background:var(--papel);border-radius:var(--r);font:600 12px var(--ui);color:var(--tinta);cursor:pointer;transition:transform .16s var(--ease-out),background-color .15s ease}.ds-ghost:hover{background:var(--suelo)}.ds-ghost:active{transform:scale(.97)}.ds-ghost:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 5px var(--amarillo);}"
+      "css": ".ds-ghost { height:36px; padding:0 12px; border:1px solid var(--tinta, #141413); background:transparent; color:var(--tinta, #141413); border-radius:0; font:500 13px var(--ui, \"Schibsted Grotesk\", system-ui, sans-serif); cursor:pointer; transition: transform .16s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color .15s ease; } .ds-ghost:hover { background:var(--papel, #FFFFFF); } .ds-ghost:active { transform:scale(.97); } .ds-ghost:focus-visible { outline: 2px solid var(--arcilla-texto, #A9512F); outline-offset: 2px; }"
     },
     {
-      "name": "Caos",
-      "kind": "button",
-      "refersTo": "button-chaos-crash",
-      "description": "Controles de caos; el Flash Crash va en tinta con cinta de aviso amarilla.",
-      "html": "<div class=\"ds-chaos\"><button class=\"ds-cbtn ds-cbtn--k\">Flash Crash −12 %</button><button class=\"ds-cbtn\">Restaurar demo</button></div>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-chaos{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:300px}.ds-cbtn{min-height:36px;padding:4px 8px;border:1px solid var(--tinta);background:var(--papel);border-radius:var(--r);font:600 12px var(--ui);color:var(--tinta);cursor:pointer;transition:transform .16s var(--ease-out),background-color .15s ease}.ds-cbtn:not(.ds-cbtn--k):hover{background:var(--suelo)}.ds-cbtn--k{background-color:var(--tinta);color:#fff;background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(242,194,48,.24) 10px 20px)}.ds-cbtn:active{transform:scale(.97)}.ds-cbtn:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 5px var(--amarillo);}"
-    },
-    {
-      "name": "Campo numérico",
+      "name": "Campo",
       "kind": "input",
       "refersTo": "input",
-      "description": "Campo de la ficha en mono; error con doble borde de fallo y mensaje.",
-      "html": "<div class=\"ds-field\"><label for=\"ds-p\">Precio (€)</label><input id=\"ds-p\" class=\"ds-input\" value=\"100,20\"><label for=\"ds-q\">Cantidad (títulos)</label><input id=\"ds-q\" class=\"ds-input\" aria-invalid=\"true\" value=\"0\"><p class=\"ds-err\">La cantidad tiene que ser mayor que 0.</p></div>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-field{display:grid;gap:4px;width:220px}.ds-field label{font:600 11px var(--ui);color:var(--suave)}.ds-input{height:32px;border:1px solid #A7A296;background:var(--papel);border-radius:var(--r);padding:0 9px;font:500 13px var(--num);color:var(--tinta)}.ds-input:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 5px var(--amarillo);}.ds-input[aria-invalid=true]{border-color:var(--fallo);box-shadow:inset 0 0 0 1px var(--fallo)}.ds-err{margin:0;font:600 11.5px var(--ui);color:var(--fallo)}"
+      "description": "Campo de cifra: papel, filete de campo, valor en mono.",
+      "html": "<label class=\"ds-field\"><span>Precio límite</span><input class=\"ds-input\" value=\"101,25\"></label>",
+      "css": ".ds-field { display:grid; gap:4px; font:500 12px var(--ui, \"Schibsted Grotesk\", system-ui, sans-serif); color:var(--suave, #6B6A64); } .ds-input { height:36px; padding:0 10px; border:1px solid var(--linea-campo, #8A8880); background:var(--papel, #FFFFFF); border-radius:0; font:400 13.5px var(--num, \"JetBrains Mono\", ui-monospace, monospace); color:var(--tinta, #141413); caret-color:var(--arcilla-texto, #A9512F); } .ds-input:focus-visible { outline: 2px solid var(--arcilla-texto, #A9512F); outline-offset: 2px; } .ds-input[aria-invalid=\"true\"] { border-color:var(--fallo, #A8321E); box-shadow: inset 0 0 0 1px var(--fallo, #A8321E); }"
     },
     {
-      "name": "Barra superior",
+      "name": "Segmentado Compra / Venta",
+      "kind": "custom",
+      "refersTo": "segmented-checked",
+      "description": "Dos mitades en una caja de tinta; la marcada se rellena.",
+      "html": "<fieldset class=\"ds-seg\"><label><input type=\"radio\" name=\"ds-side\" checked><span>Compra</span></label><label><input type=\"radio\" name=\"ds-side\"><span>Venta</span></label></fieldset>",
+      "css": ".ds-seg { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--tinta, #141413); padding:0; margin:0; } .ds-seg label { position:relative; } .ds-seg input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; } .ds-seg span { display:grid; place-items:center; height:36px; font:500 14px var(--ui, \"Schibsted Grotesk\", system-ui, sans-serif); color:var(--tinta, #141413); transition: background-color .12s ease, color .12s ease; } .ds-seg input:checked + span { background:var(--tinta, #141413); color:var(--sobre-tinta, #F5F4EE); } .ds-seg input:focus-visible + span { outline: 2px solid var(--arcilla-texto, #A9512F); outline-offset: 2px; position:relative; z-index:1; }"
+    },
+    {
+      "name": "Pestañas",
       "kind": "nav",
-      "refersTo": "topbar",
-      "description": "Barra de tinta con marca, tickers con regla amarilla y estados con punto y texto.",
-      "html": "<header class=\"ds-top\"><span class=\"ds-brand\">Book<b>AF</b></span><button class=\"ds-tk\" aria-pressed=\"true\"><span class=\"ds-sym\">BKAF</span> 100,17</button><button class=\"ds-tk\" aria-pressed=\"false\"><span class=\"ds-sym\">NOVA</span> 42,50</button><span class=\"ds-stat\"><span class=\"ds-dot\"></span>En directo</span><span class=\"ds-halt\">HALTED · 00:12</span></header>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-top{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px 0 20px;background:var(--tinta);color:var(--sobre-oscuro)}.ds-brand{font:700 24px/1 var(--plate);letter-spacing:.02em}.ds-brand b{color:var(--amarillo)}.ds-tk{position:relative;display:flex;align-items:center;gap:7px;min-height:52px;padding:0 11px;border:0;background:none;color:var(--sobre-oscuro-2);font:500 13px var(--num);cursor:pointer;transition:color .15s ease}.ds-sym{font:600 15px/1 var(--plate);letter-spacing:.09em}.ds-tk[aria-pressed=true]{color:#fff}.ds-tk[aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 0;border-bottom:3px solid var(--amarillo)}.ds-tk:hover{color:#fff}.ds-tk:focus-visible{outline:2px solid var(--amarillo);outline-offset:2px}.ds-stat{display:inline-flex;align-items:center;gap:7px;font:12px var(--ui);color:var(--sobre-oscuro-2)}.ds-dot{width:8px;height:8px;border-radius:50%;background:#4FBF7F}.ds-halt{background:var(--amarillo);color:var(--tinta);padding:3px 6px 2px;font:700 11px/1 var(--plate);letter-spacing:.08em}"
+      "refersTo": "tab-active",
+      "description": "Pestañas de la auditoría: la activa en tinta con subrayado de 2 px.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Ledger</button><button role=\"tab\" aria-selected=\"false\">Log SSE</button><button role=\"tab\" aria-selected=\"false\">Cómo funciona</button></div>",
+      "css": ".ds-tabs { display:flex; gap:4px; border-bottom:1px solid var(--linea, #DEDCD3); } .ds-tabs [role=tab] { position:relative; height:44px; padding:0 12px; border:0; background:none; font:500 14px var(--ui, \"Schibsted Grotesk\", system-ui, sans-serif); color:var(--suave, #6B6A64); cursor:pointer; transition: color .15s ease; } .ds-tabs [role=tab]:hover { color:var(--tinta, #141413); } .ds-tabs [role=tab][aria-selected=true] { color:var(--tinta, #141413); } .ds-tabs [role=tab][aria-selected=true]::after { content:\"\"; position:absolute; left:12px; right:12px; bottom:-1px; border-bottom:2px solid var(--tinta, #141413); } .ds-tabs [role=tab]:focus-visible { outline: 2px solid var(--arcilla-texto, #A9512F); outline-offset: 2px; outline-offset:-2px; }"
     },
     {
-      "name": "Chaqueta de cuenta",
+      "name": "Etiqueta en bloque",
       "kind": "chip",
-      "refersTo": "jacket",
-      "description": "Placa plana de color por cuenta, siempre con el nombre; rayada si el nivel es mixto.",
-      "html": "<div class=\"ds-jks\"><span class=\"ds-acc\"><span class=\"ds-jk\" style=\"--jk:#1F4FBF\"></span>DEMO-1</span><span class=\"ds-acc\"><span class=\"ds-jk\" style=\"--jk:#2E8B57\"></span>MM-1</span><span class=\"ds-acc\"><span class=\"ds-jk\" style=\"--jk:#C8372D\"></span>CHAOS-1</span><span class=\"ds-acc\"><span class=\"ds-jk ds-jk--mixto\"></span>Mixto</span></div>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-jks{display:flex;gap:14px;font:12px var(--ui);color:var(--tinta)}.ds-acc{display:inline-flex;align-items:center;gap:6px}.ds-jk{display:inline-block;width:10px;height:14px;border-radius:1px;background:var(--jk,#A9A59C)}.ds-jk--mixto{background:repeating-linear-gradient(135deg,#A9A59C 0 3px,transparent 3px 5px);box-shadow:inset 0 0 0 1px #A9A59C}"
+      "refersTo": "label-block",
+      "description": "Bloque blanco sin borde («Datos simulados», ΣD − ΣC); invierte a tinta al pasar.",
+      "html": "<button class=\"ds-pill\"><span class=\"ds-pill__k\">Ledger</span> ΣD − ΣC = 0</button>",
+      "css": ".ds-pill { display:inline-flex; align-items:center; gap:8px; padding:5px 9px; border:0; border-radius:0; background:var(--papel, #FFFFFF); color:var(--tinta, #141413); font:400 12.5px var(--ui, \"Schibsted Grotesk\", system-ui, sans-serif); cursor:pointer; transition: background-color .15s ease, transform .16s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-pill__k { color:var(--suave, #6B6A64); } .ds-pill:hover { background:var(--tinta, #141413); color:var(--sobre-tinta, #F5F4EE); } .ds-pill:hover .ds-pill__k { color:var(--sobre-tinta-2, #B9B7AE); } .ds-pill:active { transform:scale(.97); } .ds-pill:focus-visible { outline: 2px solid var(--arcilla-texto, #A9512F); outline-offset: 2px; }"
     },
     {
-      "name": "Placas de estado",
+      "name": "Cinta de cotizaciones",
+      "kind": "custom",
+      "refersTo": "tape",
+      "description": "La firma: regla logarítmica y tramos de papel cuya anchura es su latencia; el activo en arcilla.",
+      "html": "<div class=\"ds-tape\"><div class=\"ds-tape__scale\">escala log · ms</div><ol class=\"ds-tape__track\"><li class=\"ds-tr\" style=\"width:76px\"><span class=\"ds-tr__t\">0,100</span><span class=\"ds-tr__n\">risk</span></li><li class=\"ds-tr\" style=\"width:120px\"><span class=\"ds-tr__t\">0,520</span><span class=\"ds-tr__n\">matching</span></li><li class=\"ds-tr is-hot\" style=\"width:150px\"><span class=\"ds-tr__t\">1,200</span><span class=\"ds-tr__n\">ledger</span></li><li class=\"ds-tr is-sum\"><span class=\"ds-tr__t\">BKAF · 1,8 ms</span><span class=\"ds-tr__n\">FILLED</span></li></ol></div>",
+      "css": ".ds-tape { display:flex; align-items:center; height:56px; background:var(--salvia, #ABBAB9); border-bottom:1px solid var(--tinta, #141413); overflow:hidden; } .ds-tape__scale { align-self:stretch; display:grid; align-content:center; padding:0 22px 0 24px; border-right:1px solid rgb(20 20 19 / .35); font:400 11px var(--num, \"JetBrains Mono\", ui-monospace, monospace); color:var(--tinta, #141413); white-space:nowrap; } .ds-tape__track { flex:1; display:flex; justify-content:flex-end; gap:2px; margin:0; padding:0 24px 0 0; list-style:none; } .ds-tr { display:grid; align-content:center; gap:1px; height:40px; padding:0 6px; background:var(--papel, #FFFFFF); color:var(--tinta, #141413); white-space:nowrap; overflow:hidden; } .ds-tr__t { font:400 11px/1.2 var(--num, \"JetBrains Mono\", ui-monospace, monospace); color:var(--suave, #6B6A64); } .ds-tr__n { font:500 12.5px/1.25 var(--ui, \"Schibsted Grotesk\", system-ui, sans-serif); } .ds-tr.is-hot { background:var(--arcilla, #D97757); } .ds-tr.is-hot .ds-tr__t { color:var(--tinta, #141413); } .ds-tr.is-sum { background:var(--tinta, #141413); color:var(--sobre-tinta, #F5F4EE); padding:0 10px; } .ds-tr.is-sum .ds-tr__t { color:var(--sobre-tinta-2, #B9B7AE); }"
+    },
+    {
+      "name": "Placa de estado",
       "kind": "chip",
       "refersTo": "status-plate",
-      "description": "Respuesta de la API y estado del motor como placas condensadas sin radio.",
-      "html": "<div class=\"ds-plates\"><span class=\"ds-pl ds-pl--ok\">HTTP 201 · Creada</span><span class=\"ds-pl ds-pl--replay\">Repetición</span><span class=\"ds-pl ds-pl--err\">HTTP 422</span><span class=\"ds-pl ds-pl--halt\">HALTED · 00:12</span></div>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-plates{display:flex;gap:8px;flex-wrap:wrap}.ds-pl{font:700 11px/1 var(--plate);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px 3px;background:var(--tinta);color:#fff}.ds-pl--ok{color:var(--amarillo)}.ds-pl--replay{background:var(--amarillo);color:var(--tinta)}.ds-pl--err{background:var(--papel);color:var(--fallo);box-shadow:inset 0 0 0 1.5px var(--fallo)}.ds-pl--halt{background-color:var(--amarillo);color:var(--tinta);background-image:repeating-linear-gradient(135deg,transparent 0 8px,rgba(22,24,29,.12) 8px 16px);padding:5px 8px 4px}"
+      "description": "Sello mono en mayúsculas de la respuesta de la API: tinta, salvia en repetición, fallo en error.",
+      "html": "<span class=\"ds-plate\">201 Aceptada</span> <span class=\"ds-plate ds-plate--replay\">Repetición</span> <span class=\"ds-plate ds-plate--err\">422 Rechazada</span>",
+      "css": ".ds-plate { display:inline-block; padding:4px 6px; font:500 11px/1 var(--num, \"JetBrains Mono\", ui-monospace, monospace); letter-spacing:.06em; text-transform:uppercase; background:var(--tinta, #141413); color:var(--sobre-tinta, #F5F4EE); } .ds-plate--replay { background:var(--salvia, #ABBAB9); color:var(--tinta, #141413); } .ds-plate--err { background:var(--papel, #FFFFFF); color:var(--fallo, #A8321E); box-shadow: inset 0 0 0 1px var(--fallo, #A8321E); }"
     },
     {
-      "name": "Sellos del corro",
+      "name": "Nivel del libro",
       "kind": "custom",
-      "refersTo": "stamp",
-      "description": "Sellos de reloj fechador por escalón: encendido, de fondo, con error y apagado.",
-      "html": "<ol class=\"ds-stamps\"><li class=\"ds-st on\"><span class=\"ds-pl\">1 · Entrada</span><span class=\"ds-t\">20:45:28.090</span><b>12,261 ms</b></li><li class=\"ds-st on sim\"><span class=\"ds-pl\">2 · Puerto</span><span class=\"ds-t\">20:45:28.092</span><b>9,137 ms</b></li><li class=\"ds-st err\"><span class=\"ds-pl\">3 · Dominio</span><span class=\"ds-t\">20:45:35.055</span><b>FAT_FINGER</b></li><li class=\"ds-st off\"><span class=\"ds-pl\">4 · Puerto salida</span><span class=\"ds-t\">—</span><b>pendiente</b></li></ol>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none;width:560px}.ds-st{border:1.5px solid var(--tinta);padding:6px 8px;background:var(--papel);color:var(--tinta);transition:background-color .16s var(--ease-out)}.ds-st>*{display:block}.ds-pl{font:600 11px/1 var(--plate);letter-spacing:.09em;text-transform:uppercase}.ds-t{font:11.5px var(--num);margin-top:4px;color:#2A2D34}.ds-st b{font:600 12px var(--num)}.ds-st.on{background:var(--amarillo)}.ds-st.on.sim{background:var(--amarillo-claro)}.ds-st.err{border-color:var(--fallo);border-width:2px;color:var(--fallo)}.ds-st.off{border-style:dashed;border-color:#A9A59C;background:transparent;color:var(--debil)}.ds-st.off .ds-t,.ds-st.off b{color:var(--debil);font-weight:500}"
-    },
-    {
-      "name": "Nodo del corro",
-      "kind": "custom",
-      "refersTo": "stamp-on",
-      "description": "Escalón del corro en reposo, encendido con su cable y sus ms, y en error.",
-      "html": "<svg class=\"ds-ring\" viewBox=\"0 0 420 60\" width=\"420\" height=\"60\"><g class=\"ds-n idle\"><rect x=\"4\" y=\"17\" width=\"110\" height=\"26\" rx=\"1\"/><text x=\"12\" y=\"35\">Cancelar orden</text></g><polyline class=\"ds-w\" points=\"114,30 154,30\"/><g class=\"ds-n on\"><rect x=\"154\" y=\"17\" width=\"110\" height=\"26\" rx=\"1\"/><text x=\"162\" y=\"35\">Enviar orden</text></g><g class=\"ds-n err\"><rect x=\"300\" y=\"17\" width=\"110\" height=\"26\" rx=\"1\"/><text x=\"308\" y=\"35\">Transacción</text></g></svg>",
-      "css": ":host{--suelo:#EDEBE6;--panel:#F7F6F2;--papel:#FFFFFF;--tinta:#16181D;--amarillo:#F2C230;--amarillo-claro:#F8E3A1;--amarillo-texto:#6E5600;--linea:#D3CFC6;--linea-fuerte:#B4AFA4;--suave:#55575F;--debil:#6A6C73;--fallo:#B3261E;--sobre-oscuro:#EDEBE6;--sobre-oscuro-2:#B9BAC0;--r:2px;--plate:'Barlow Condensed','Arial Narrow',sans-serif;--ui:'Public Sans',system-ui,sans-serif;--num:'Red Hat Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);}.ds-ring{background:#E2DED5}.ds-ring text{font:600 13.5px var(--plate);letter-spacing:.02em;fill:var(--tinta)}.ds-n rect{fill:var(--papel);stroke:var(--tinta);stroke-width:1;transition:fill .14s var(--ease-out)}.ds-n.idle rect{fill:#F1EEE7;stroke:#8B8D94;stroke-dasharray:3 2}.ds-n.idle text{fill:var(--suave)}.ds-n.on rect{fill:var(--amarillo);stroke-width:1.5}.ds-n.err rect{stroke:var(--fallo);stroke-width:2}.ds-w{stroke:var(--amarillo);stroke-width:4;fill:none}"
+      "refersTo": "",
+      "description": "Fila del libro en mono con barra de profundidad de 2 px que crece en dos saltos.",
+      "html": "<table class=\"ds-book\"><tr><td>101,25</td><td><span class=\"ds-bar\" style=\"--w:.62\"></span></td><td>620</td></tr><tr class=\"ds-ask\"><td>101,30</td><td><span class=\"ds-bar\" style=\"--w:.35\"></span></td><td>350</td></tr></table>",
+      "css": ".ds-book { width:100%; border-collapse:collapse; font:400 13.5px var(--num, \"JetBrains Mono\", ui-monospace, monospace); font-variant-numeric:tabular-nums; color:var(--tinta, #141413); } .ds-book td { height:25px; padding:0 0 0 8px; text-align:right; } .ds-book td:first-child { text-align:left; padding:0; width:30%; } .ds-book td:nth-child(2) { width:50%; } .ds-bar { display:block; height:2px; background:var(--tinta, #141413); transform-origin:left center; transform:scaleX(var(--w,0)); transition: transform 180ms steps(2, end); } .ds-ask .ds-bar { background:rgb(20 20 19 / .35); }"
     }
   ],
   "narrative": {
-    "northStar": "Parqué de corros",
-    "overview": "BookAF es un parqué de bolsa de los de antes, visto con luz de día: suelo claro de gris cálido, tinta casi negra y un solo color de sistema, el amarillo del personal de bolsa. Cada orden entra en el corro y baja escalón a escalón (entrada, puerto, dominio, puerto de salida, adaptador), y cada escalón se enciende en amarillo y deja estampada su hora y sus milisegundos. La pantalla demuestra la arquitectura en lugar de explicarla.\n\nEs una interfaz de operación densa: cuerpo de 13 px, filas de libro de 22 px, controles de 32 px en escritorio, tres columnas y una franja inferior que caben en una sola pantalla a partir de 1200 × 760. Las superficies son planas y se separan con filetes finos; no hay tarjetas flotantes ni sombras blandas. Las cuentas se reconocen por su chaqueta, una placa de color plano, y las siglas van en versalita condensada como las placas del parqué.\n\nEl mundo rechaza dos cosas, confirmadas en el contrato de dirección: el terminal oscuro de exchange con verde neón y el dashboard SaaS de tarjetas.",
+    "northStar": "La cinta de cotizaciones",
+    "overview": "BookAF es una hoja de papel marfil impresa con tinta casi negra, atravesada por una cinta de teletipo en salvia donde cada orden deja su traza. La cinta es el instrumento central: cada puerto que toca la orden imprime un tramo blanco cuya anchura es su latencia, en una escala logarítmica fija y declarada en la propia cinta (anchura = 22 · log₂(1 + ms / 0,01) px en escritorio, 14 en móvil; regla con marcas en 0,01 · 0,1 · 1 · 10 ms). Lo que se mide es lo que se pinta.\n\nTodo lo demás es tipografía, filetes de 1 px y una retícula de columnas de 120 px que se ve en el fondo. No hay sombras, no hay radios, no hay tarjetas flotando: la profundidad del libro son barras de 2 px y la arquitectura hexagonal es un dibujo a línea. Una sola señal de color, la arcilla, marca lo que está pasando ahora: el tramo activo, el puerto encendido, el foco y la casación. La densidad es de terminal de operador, pero con la calma de un espécimen tipográfico.\n\nEl mundo rechaza el terminal oscuro de exchange, el dashboard SaaS de tarjetas y el parqué amarillo anterior («Parqué de corros»), descartado por parecerse a PayAF.",
     "keyCharacteristics": [
-      "Suelo claro de gris cálido y tinta casi negra; la barra superior, el spread y el dominio son las únicas masas oscuras.",
-      "Amarillo como único color de sistema: traza, foco, estado del motor, siguiente paso y destello de casación.",
-      "Chaqueta de color plano por cuenta, siempre acompañada del nombre de la cuenta.",
-      "Tres voces tipográficas: placa condensada en mayúsculas, sans de interfaz y mono tabular para cada cifra.",
-      "Filetes de 1 px, esquinas de 2 px y cero sombras de profundidad.",
-      "Movimiento firma: el descenso por el corro, escalonado por traza."
+      "Suelo marfil y tinta casi negra; salvia solo como fondo de la cinta y de las etiquetas.",
+      "Arcilla como única señal, siempre de relleno o trazo, nunca como texto sobre claro.",
+      "Cinta logarítmica con regla visible: la anchura de cada tramo es su duración.",
+      "Retícula de columnas visible en filetes de 1 px cada 120 px.",
+      "Radio 0, sin sombras de elevación, barras de profundidad de 2 px.",
+      "Grotesca para interfaz y precio, mono para toda cifra y sello, serif itálica solo en los pies.",
+      "Movimiento en dos saltos de 90 ms, sin interpolación."
     ],
     "rules": [
       {
-        "name": "The One Signal Rule",
-        "body": "El amarillo significa «el sistema está actuando aquí ahora». Si un elemento amarillo no es traza, foco, estado del motor o el siguiente paso, sobra.",
+        "name": "The Una Sola Señal Rule",
+        "body": "La arcilla es lo único que tiene color en la pantalla, y significa «esto está pasando ahora». Si algo no es la traza activa, el foco o la casación, no lleva arcilla.",
         "section": "colors"
       },
       {
-        "name": "The Jacket Rule",
-        "body": "El color de chaqueta solo identifica una cuenta, siempre en placa plana de 10 × 14 px (14 × 22 px en la cartera) y siempre con el nombre de la cuenta al lado. Las chaquetas no tiñen texto, fondos ni barras.",
+        "name": "The Arcilla No Se Lee Rule",
+        "body": "La arcilla de relleno nunca es texto sobre claro (2,8:1). Cuando la señal tiene que leerse, se usa la arcilla oscurecida; cuando lleva texto encima, el texto es tinta.",
         "section": "colors"
       },
       {
-        "name": "The No Neon Rule",
-        "body": "Bids y asks no se colorean en verde y rojo: se distinguen por posición (asks arriba, bids abajo), por la etiqueta de grupo y por la opacidad de la barra de profundidad. El verde solo aparece como punto de estado o chaqueta.",
+        "name": "The Fallo Con Nombre Rule",
+        "body": "El rojo de fallo nunca va solo: siempre acompaña al motivo escrito.",
         "section": "colors"
       },
       {
-        "name": "The Every Figure In Mono Rule",
-        "body": "Toda cifra que pueda cambiar o compararse va en Red Hat Mono con tabular-nums. El cuerpo también activa tabular-nums para que ninguna columna baile.",
+        "name": "The Toda Cifra Es Mono Rule",
+        "body": "Precio del libro aparte (grotesca a 120px), toda cifra, sello, ms, ticker e identificador va en JetBrains Mono con cifras tabulares.",
         "section": "typography"
       },
       {
-        "name": "The Plate Rule",
-        "body": "La condensada solo se usa en mayúsculas con tracking de 0,06–0,12em, como placa. Nunca en minúsculas ni para párrafos.",
+        "name": "The Serif Solo Explica Rule",
+        "body": "Source Serif 4 itálica es la voz de los pies explicativos y de nada más: ni titulares, ni botones, ni datos.",
         "section": "typography"
       },
       {
-        "name": "The Flat Floor Rule",
-        "body": "Ninguna superficie flota. Si algo tiene que destacar, cambia de tono (papel sobre panel, amarillo, tinta), no de altura.",
+        "name": "The Retícula A La Vista Rule",
+        "body": "Las divisiones caen sobre la retícula de 120px. Una columna nueva se mide en módulos o se alinea con un filete existente.",
+        "section": "layout"
+      },
+      {
+        "name": "The Escala Declarada Rule",
+        "body": "La cinta usa una sola escala logarítmica para todas las trazas, y la regla que la explica se dibuja con la misma fórmula que los tramos. No se cambia la escala por traza.",
+        "section": "layout"
+      },
+      {
+        "name": "The Plano Por Color Rule",
+        "body": "Una superficie sube de nivel cambiando a papel o a tinta, nunca con sombra. Un anillo interior de 1px es un borde, no una elevación.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** reservar el amarillo (amarillo) para traza, foco, estado del motor, siguiente paso y casación (The One Signal Rule).",
-      "**Do** acompañar cada chaqueta del nombre de su cuenta, y cada color de estado de un texto, código o signo.",
-      "**Do** poner toda cifra en Red Hat Mono con tabular-nums y toda hora en formato de sello hh:mm:ss.mmm.",
-      "**Do** separar las superficies con filetes de 1 px (linea) y tonos (suelo, panel, papel), con esquinas de 2 px.",
-      "**Do** usar borde discontinuo para lo inactivo o de solo lectura, y cinta diagonal de 135° solo para el peligro o la mezcla de cuentas.",
-      "**Do** usar el mismo halo de foco (tinta de 2 px y amarillo de 5 px) en todos los elementos interactivos.",
-      "**Do** escalonar el movimiento por traza con ease-out, y que con movimiento reducido se quede el color y se vaya el desplazamiento."
+      "Do reservar la arcilla (#D97757) para la traza activa, el puerto encendido, la casación y el foco; nada más lleva color.",
+      "Do poner texto en tinta sobre la arcilla y usar la arcilla oscurecida (#A9512F) cuando la señal tenga que leerse.",
+      "Do escribir toda cifra, sello y ms en JetBrains Mono con cifras tabulares.",
+      "Do separar las zonas con filetes de 1px que caigan sobre la retícula de 120px.",
+      "Do elevar una superficie cambiándola a papel o a tinta, con radio 0.",
+      "Do animar los cambios de la traza en dos saltos de 90ms (`steps(2, end)`) y quitar escalas y crecimientos con movimiento reducido.",
+      "Do acompañar cada fallo con su motivo escrito."
     ],
     "donts": [
-      "**Don't** pintar bids y asks de verde y rojo, ni usar fondos oscuros con verde neón de terminal de exchange.",
-      "**Don't** montar tarjetas con sombra o radio grande al estilo dashboard SaaS: ninguna superficie lleva sombra proyectada ni más de 2 px de radio.",
-      "**Don't** teñir texto, barras o fondos con el color de una chaqueta.",
-      "**Don't** usar la condensada en minúsculas ni en párrafos.",
-      "**Don't** mostrar cifras que no salgan de una medición real del sistema; los datos simulados van marcados como tales."
+      "Don't usar sombras proyectadas ni de elevación; un anillo interior de 1px solo vale como borde.",
+      "Don't redondear esquinas; la única forma redonda es el punto de estado de 7px.",
+      "Don't usar la arcilla como texto sobre suelo o papel (2,8:1).",
+      "Don't usar la salvia para marcar un estado activo; es el fondo de la cinta.",
+      "Don't poner Source Serif 4 en titulares, botones o datos.",
+      "Don't cambiar la escala de la cinta por traza ni dibujar la regla con otra fórmula que la de los tramos.",
+      "Don't volver al terminal oscuro, al dashboard de tarjetas ni al amarillo del parqué anterior."
     ]
   }
 }

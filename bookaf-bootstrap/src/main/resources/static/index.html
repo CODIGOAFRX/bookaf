@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookAF · Motor de órdenes en vivo</title>
+  <meta name="description" content="Demo en vivo de BookAF: motor de casación de órdenes con riesgo pre-trade, circuit breaker y contabilidad de doble partida. Arquitectura hexagonal visible en cada orden. Datos simulados.">
+  <meta name="theme-color" content="#16181D">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316181D'/%3E%3Cpath d='M9 4h14l5 5v14l-5 5H9l-5-5V9z' fill='none' stroke='%23F2C230' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/red-hat-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#ficha">Saltar a la ficha de orden</a>
+
+<header class="top">
+  <span class="brand" translate="no">Book<b>AF</b></span>
+
+  <!-- Se generan desde /api/tickers (topbar.js). Botones con aria-pressed: no son pestañas porque no tienen panel propio. -->
+  <div class="tickers" role="group" aria-label="Valor" id="tickers">
+    <button type="button" class="tk" data-ticker="BKAF" aria-pressed="true"><span class="plate tk__sym" translate="no">BKAF</span><span class="tk__price n" data-price>—</span><span class="halt" data-halt hidden></span></button>
+  </div>
+
+  <div class="stats">
+    <span class="stat phase" id="phase" data-state="open"><span class="dot" aria-hidden="true"></span><span data-text>Fase…</span></span>
+    <span class="stat" id="conn" data-state="connecting"><span class="dot" aria-hidden="true"></span><span data-text>Conectando…</span></span>
+    <span class="stat" id="mm-status" data-state="unknown"><span class="dot" aria-hidden="true"></span><span data-text>Market makers…</span></span>
+  </div>
+
+  <span class="sp" aria-hidden="true"></span>
+
+  <button type="button" class="okpill" id="integrity-pill" data-state="loading" aria-describedby="integrity-pill-hint">
+    <span>Ledger</span>
+    <span class="n" data-expr>ΣD − ΣC = …</span>
+    <svg class="okpill__mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-ok d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path data-ko d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+    <span class="visually-hidden" id="integrity-pill-hint">Abre el auditor del ledger</span>
+  </button>
+  <span class="tag" id="adapter-tag" title="Adaptador de persistencia activo">Adaptador · <b data-adapter>…</b></span>
+  <span class="simtag">Datos simulados</span>
+  <a class="top-link" href="#panel-como" id="link-como">Cómo funciona</a>
+  <a class="top-link" href="https://pedrogomez.dev">pedrogomez.dev</a>
+</header>
+
+<main class="grid">
+  <!-- Ficha de orden, presets y caos -->
+  <section class="ficha" id="ficha" aria-labelledby="h-ficha" tabindex="-1">
+    <div class="hd">
+      <h2 id="h-ficha">Ficha de orden</h2>
+      <span class="acct"><span class="jk" style="--jk: var(--j-demo1)" aria-hidden="true"></span>DEMO-1 · Tu cuenta</span>
+    </div>
+
+    <div class="block presets">
+      <h3 class="sub">Presets de 1 clic</h3>
+      <ol class="pre-list" id="presets">
+        <li><button type="button" class="pre" data-preset="limit"><span class="pre__n n" aria-hidden="true">1</span><span class="pre__t">Orden Limit normal</span><span class="pre__next">siguiente</span></button></li>
+        <li><button type="button" class="pre" data-preset="sweep"><span class="pre__n n" aria-hidden="true">2</span><span class="pre__t">Market que barre 3 niveles</span><span class="pre__next">siguiente</span></button></li>
+        <li><button type="button" class="pre" data-preset="fat"><span class="pre__n n" aria-hidden="true">3</span><span class="pre__t">Fat-finger bloqueada</span><span class="pre__next">siguiente</span></button></li>
+        <li><button type="button" class="pre" data-preset="fok"><span class="pre__n n" aria-hidden="true">4</span><span class="pre__t">FOK sin liquidez</span><span class="pre__next">siguiente</span></button></li>
+        <li><button type="button" class="pre" data-preset="replay"><span class="pre__n n" aria-hidden="true">5</span><span class="pre__t">Repetir con la misma Idempotency-Key</span><span class="pre__next">siguiente</span></button></li>
+      </ol>
+    </div>
+
+    <form class="block form" id="order-form" novalidate>
+      <fieldset class="seg">
+        <legend class="visually-hidden">Lado</legend>
+        <label class="seg__opt"><input type="radio" name="side" value="BUY" checked><span>Compra</span></label>
+        <label class="seg__opt"><input type="radio" name="side" value="SELL"><span>Venta</span></label>
+      </fieldset>
+
+      <div class="row2">
+        <div class="field">
+          <label for="f-type">Tipo</label>
+          <select id="f-type" name="type">
+            <option value="LIMIT">LIMIT</option>
+            <option value="MARKET">MARKET</option>
+            <option value="IOC">IOC (Limit inmediata)</option>
+            <option value="FOK">FOK (todo o nada)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-price">Precio (€)</label>
+          <input id="f-price" name="price" class="n" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="e-price">
+          <p class="field__err" id="e-price" hidden></p>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="f-qty">Cantidad (títulos)</label>
+          <input id="f-qty" name="quantity" class="n" inputmode="numeric" autocomplete="off" value="10" aria-describedby="e-qty">
+          <p class="field__err" id="e-qty" hidden></p>
+        </div>
+        <div class="field">
+          <span class="field__label" id="l-tif">Validez</span>
+          <output class="field__out n" id="f-tif" aria-labelledby="l-tif">GTC</output>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-key">Idempotency-Key</label>
+        <div class="keyrow">
+          <input id="f-key" name="key" class="n key" autocomplete="off" spellcheck="false" maxlength="80">
+          <button type="button" class="btn-ghost" id="key-regen">Nueva clave</button>
+        </div>
+      </div>
+
+      <div class="wallet" id="wallet" aria-live="off">
+        <span class="jk jk--lg" style="--jk: var(--j-demo1)" aria-hidden="true"></span>
+        <dl>
+          <div><dt>Efectivo disponible</dt><dd class="n" data-cash>—</dd></div>
+          <div><dt>Posición <span data-wallet-ticker translate="no">BKAF</span></dt><dd class="n" data-pos>—</dd></div>
+        </dl>
+      </div>
+
+      <button type="submit" class="send" id="send"><span data-send-label>Enviar orden</span><span class="send__amt n" data-amount></span></button>
+    </form>
+
+    <div class="result" id="result" role="status" aria-live="polite" aria-atomic="true">
+      <p class="result__empty">Pulsa un preset o envía la ficha: aquí verás la respuesta real de la API.</p>
+    </div>
+
+    <div class="block chaos">
+      <h3 class="sub">Panel de caos · <span translate="no">CHAOS-1</span></h3>
+      <div class="chaos__grid">
+        <button type="button" class="cbtn cbtn--k" data-chaos="crash">Flash Crash −12 %</button>
+        <button type="button" class="cbtn" data-chaos="burst">Ráfaga de 50 órdenes</button>
+        <button type="button" class="cbtn" data-chaos="mm" id="mm-toggle">Pausar market makers</button>
+        <button type="button" class="cbtn" data-chaos="reset" id="reset-btn">Restaurar demo</button>
+      </div>
+      <!-- Sin región viva: el resultado se anuncia una sola vez con #announcer; la cuenta atrás se actualiza en silencio. -->
+      <div class="chaos__out" id="chaos-out"></div>
+    </div>
+  </section>
+
+  <!-- Libro de órdenes -->
+  <section class="libro" id="libro" aria-labelledby="h-libro">
+    <div class="hd">
+      <h2 id="h-libro">Libro · <span data-book-ticker translate="no">BKAF</span></h2>
+      <small><span class="stale n" id="book-stale" hidden></span>Escala fija · barra llena = 100 títulos</small>
+    </div>
+    <div class="last">
+      <span class="last__px n" id="last-px">—</span>
+      <span class="last__chg n" id="last-chg"></span>
+      <small class="last__when n" id="last-when"></small>
+      <span class="haltplate" id="book-halt" hidden></span>
+    </div>
+    <div class="book" id="book" data-state="loading">
+      <table class="book__t">
+        <caption class="visually-hidden">Libro de órdenes: asks arriba, bids abajo, con profundidad en escala fija</caption>
+        <thead><tr><th scope="col">Precio</th><th scope="col">Cantidad</th><th scope="col">Cuenta</th></tr></thead>
+        <tbody class="asks" id="asks"><tr class="side-row"><th scope="rowgroup" colspan="3">Venta · asks</th></tr></tbody>
+        <tbody class="mid"><tr><td colspan="3"><div class="spread" id="spread"><span>Spread <b class="n" data-spread>—</b></span><span>medio <b class="n" data-mid>—</b></span></div></td></tr></tbody>
+        <tbody><tr class="side-row"><th scope="rowgroup" colspan="3">Compra · bids</th></tr></tbody>
+        <tbody class="bids" id="bids"></tbody>
+      </table>
+      <p class="book__note" id="book-note" hidden></p>
+    </div>
+  </section>
+
+  <!-- El corro -->
+  <section class="corro" id="corro" aria-labelledby="h-corro">
+    <div class="hd">
+      <h2 id="h-corro">El corro<span data-corro-id></span></h2>
+      <span class="stale n" id="corro-stale" hidden></span>
+      <small class="corro__sum" id="corro-sum">Esperando una traza…</small>
+      <label class="chk" title="Simulador (1 de cada 20) y consultas de lectura"><input type="checkbox" id="sim-toggle" checked> Trazas de fondo</label>
+    </div>
+    <div class="corro__stage">
+      <svg class="ring" id="ring" viewBox="0 0 760 470" aria-hidden="true" focusable="false"></svg>
+      <ol class="ladder" id="ladder" aria-label="Pasos de la última traza, en orden"></ol>
+    </div>
+    <ol class="stamps" id="stamps" aria-label="Sellos de reloj de la traza">
+      <li class="st" data-stamp="in"><span class="plate">1 · Entrada</span><span class="n st__t">—</span><b class="n st__ms">pendiente</b></li>
+      <li class="st" data-stamp="port"><span class="plate">2 · Puerto</span><span class="n st__t">—</span><b class="n st__ms">pendiente</b></li>
+      <li class="st" data-stamp="dom"><span class="plate">3 · Dominio</span><span class="n st__t">—</span><b class="n st__ms">pendiente</b></li>
+      <li class="st" data-stamp="out"><span class="plate">4 · Puerto salida</span><span class="n st__t">—</span><b class="n st__ms">pendiente</b></li>
+      <li class="st" data-stamp="driven"><span class="plate">5 · Driven</span><span class="n st__t">—</span><b class="n st__ms">pendiente</b></li>
+    </ol>
+  </section>
+
+  <!-- Franja inferior -->
+  <section class="bottom" aria-label="Auditoría y explicación">
+    <div class="tabs" role="tablist" aria-label="Auditoría" id="tabs">
+      <button type="button" role="tab" id="tab-ledger" aria-controls="panel-ledger" aria-selected="true">Ledger · auditor</button>
+      <button type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1">Log SSE</button>
+      <button type="button" role="tab" id="tab-como" aria-controls="panel-como" aria-selected="false" tabindex="-1">Cómo funciona</button>
+    </div>
+
+    <div class="panels">
+      <div role="tabpanel" id="panel-ledger" aria-labelledby="tab-ledger">
+        <div class="ledger">
+          <div class="ledger__main">
+            <div class="ledger__bar">
+              <label class="chk"><input type="checkbox" id="ledger-only" checked> Solo asientos de <span data-ledger-ticker translate="no">BKAF</span></label>
+              <small id="ledger-meta" class="n"></small>
+            </div>
+            <div class="tscroll" tabindex="0" role="region" aria-label="Últimos asientos del ledger">
+              <table class="led">
+                <thead><tr><th scope="col">Asiento</th><th scope="col">Cuenta</th><th scope="col">Concepto</th><th scope="col" class="num">Débito</th><th scope="col" class="num">Crédito</th></tr></thead>
+                <tbody id="ledger-body"><tr><td colspan="5" class="empty">Cargando asientos…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="integ" id="integ" data-state="loading">
+            <span class="plate integ__h">Integridad · <span class="n" data-entries>—</span> asientos</span>
+            <div class="integ__row n"><span>Σ DÉBITO</span><span data-deb>—</span></div>
+            <div class="integ__row n"><span>Σ CRÉDITO</span><span data-cred>—</span></div>
+            <div class="integ__row integ__tot n"><span>Δ</span><span data-delta>—</span></div>
+            <p class="integ__sub" data-sub></p>
+            <div class="ver" data-ver>Comprobando…</div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-log" aria-labelledby="tab-log" hidden>
+        <div class="logwrap">
+          <div class="log__bar">
+            <button type="button" class="btn-ghost" id="log-pause">Pausar</button>
+            <label for="log-filter" class="log__fl">Filtro</label>
+            <select id="log-filter">
+              <option value="main" selected>Lo relevante: órdenes, trades, halts y ledger</option>
+              <option value="orders">Solo órdenes y trades</option>
+              <option value="traces">Solo trazas (port.touched, trace.completed)</option>
+              <option value="book">Solo book.changed</option>
+              <option value="all">Todo (muy rápido)</option>
+            </select>
+            <label class="chk"><input type="checkbox" id="log-ticker" checked> Solo <span data-log-ticker translate="no">BKAF</span></label>
+            <small class="n" id="log-count"></small>
+          </div>
+          <div class="tscroll log" tabindex="0" role="region" aria-label="Eventos SSE recientes">
+            <ol class="log__list" id="log-list"></ol>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-como" aria-labelledby="tab-como" hidden>
+        <div class="como" tabindex="0">
+          <p class="como__lead">Cada afirmación va con su prueba sacada en este momento del propio sistema. Si la prueba está vacía, el botón de al lado la provoca.</p>
+          <ol class="claims" id="claims"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bookaf
+      POSTGRES_USER: bookaf
+      POSTGRES_PASSWORD: bookaf
+    ports:
+      - "5432:5432"
+    volumes:
+      - bookaf-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookaf -d bookaf"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  bookaf:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      BOOKAF_DB_HOST: postgres
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  bookaf-data:

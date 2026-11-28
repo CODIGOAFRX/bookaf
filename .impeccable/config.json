@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "bookaf-bootstrap/src/main/resources/static/index.html"
+        ],
+        "createdAt": "2026-11-28T19:14:05.143Z",
+        "reason": "user confirmed: eligió en la ronda de decisión la tarjeta «Parqué de corros» con el suelo #EDEBE6 en su paleta; fijado en el contrato de dirección"
+      }
+    ]
+  }
+}

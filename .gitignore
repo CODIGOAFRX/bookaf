@@ -1,0 +1,13 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.claude/settings.local.json
+.playwright-cli/
+node_modules/
+.jqwik-database
+*.log
+.impeccable/hook.cache.json
+.claude/skills/

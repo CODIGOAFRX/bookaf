@@ -170,7 +170,7 @@ on('halt', (t) => { if (t === state.ticker) schedule(); });
 on('tick', () => { if (state.haltedUntil[state.ticker] || !haltEl.hidden) paintHalt(); });
 on('ticker', () => render());
 
-/* Destello del nivel que casa: arcilla en dos pasos de 180 ms y fuera, sin fundido (el mismo compás que la cinta).
+/* Destello del nivel que casa: teal de la tarjeta en dos pasos de 180 ms y fuera, sin fundido (el compás de la perforadora).
    Como mucho uno por fila cada 400 ms: nunca más de tres destellos por segundo. */
 const lastFlash = new WeakMap();
 function flash(el) {
@@ -178,7 +178,7 @@ function flash(el) {
   if (now - (lastFlash.get(el) || 0) < 400) return;
   lastFlash.set(el, now);
   el.animate(
-    [{ backgroundColor: 'rgb(217 119 87 / 0.9)' }, { backgroundColor: 'rgb(217 119 87 / 0)' }],
+    [{ backgroundColor: 'rgb(10 169 155 / 0.9)' }, { backgroundColor: 'rgb(10 169 155 / 0)' }],
     { duration: 360, easing: 'steps(2, end)' },
   );
 }

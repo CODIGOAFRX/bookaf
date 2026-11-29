@@ -46,3 +46,8 @@ Queda como está: los tests de dominio sin jqwik tardan 0,44 s, por el arranque 
 | 5.1 | El usuario rechaza «Parqué de corros» (demasiado parecido a PayAF) y pide algo minimalista en la línea de la web de Claude y la de Jev (typesafe.ai). Elige «Cinta de cotizaciones» (seed:835fe2909a066654) en la página de decisión de impeccable | ✅ |
 | 5.2 | Rediseño del front: marfil y tinta, la arcilla como única señal, cinta con escala log de latencias, hexágono a línea, retícula de 120 px, primer pliegue aligerado | ✅ (revisión final: dos rondas de arreglos; el último veredicto deja abierta solo la duda de un tramo cortado en el borde derecho, que parece la entrada animada) |
 | 5.3 | DESIGN.md y `.impeccable/design.json` reescritos desde el build; redespliegue en Cloudflare | ✅ |
+
+## Fase 6 · Estética Jev (pineada por el usuario)
+| # | Tarea | Estado |
+|---|---|---|
+| 6.1 | El usuario rechaza «Cinta de cotizaciones» porque no se parece al blog de Jev (typesafe.ai). Rehecho por un solo agente (Opus 5.5, esfuerzo alto) con la referencia literal: fondo salvia, navegación en bloques blancos, etiquetas VT323, Inter Tight, lámina FIG. 1 y tarjeta perforada teal como estado de la traza | ✅ (comparación lado a lado, `mvn verify` en verde, desplegado) |

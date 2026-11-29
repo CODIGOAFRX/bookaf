@@ -158,10 +158,12 @@ function build() {
     const v = h('div', { class: 'proof__v' });
     const btn = c.action ? h('button', { type: 'button', class: 'btn-ghost', onclick: c.action[1] }, c.action[0]) : null;
     proofEls.set(c.id, { v, btn });
-    list.append(h('li', { class: 'claim' },
-      h('div', {}, h('h3', {}, c.title), h('p', {}, c.text)),
-      h('div', { class: 'proof', role: 'group', 'aria-label': `Prueba: ${c.proofTitle}` },
-        h('span', { class: 'proof__k' }, `Prueba en vivo · ${c.proofTitle}`), v, btn)));
+    // Una fila de la tabla comparativa del artículo: la afirmación a la izquierda y su prueba en vivo a la derecha.
+    list.append(h('tr', { class: 'claim' },
+      h('td', { class: 'claim__a' }, h('h3', {}, c.title), h('p', {}, c.text)),
+      h('td', { class: 'claim__p' },
+        h('div', { class: 'proof', role: 'group', 'aria-label': `Prueba: ${c.proofTitle}` },
+          h('span', { class: 'proof__k' }, c.proofTitle), v, btn))));
   }
 }
 

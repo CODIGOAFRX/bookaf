@@ -7,7 +7,7 @@ Java 21, Spring Boot 4 y Maven multimódulo, con **arquitectura hexagonal estric
 
 > Todos los datos son simulados. Los tickers (BKAF, NOVA, ORBX) son ficticios y no representan a ninguna empresa real.
 
-![BookAF en escritorio: ficha de orden, precio grande y libro de BKAF, la cinta con un tramo por puerto cuya longitud es su latencia y el hexágono con la traza de una orden MARKET](docs/img/escritorio.png)
+![BookAF en escritorio: ficha de orden sobre fondo salvia y la lámina FIG. 1 del hexágono con la tarjeta perforada teal, donde cada puerto tocado perfora su columna](docs/img/escritorio.png)
 
 <p align="center"><img src="docs/img/movil.png" alt="BookAF en móvil: barra superior, presets y ficha de orden" width="300"></p>
 

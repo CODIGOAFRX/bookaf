@@ -8,8 +8,8 @@ let buttons = [];
 
 /** Pinta un botón por ticker de /api/tickers (aria-pressed: no son pestañas, no tienen panel propio). */
 function buildTickers() {
-  buttons = state.tickers.map((t) => h('button', { type: 'button', class: 'tk', 'data-ticker': t, 'aria-pressed': String(t === state.ticker) },
-    h('span', { class: 'plate tk__sym', translate: 'no' }, t),
+  buttons = state.tickers.map((t) => h('button', { type: 'button', class: 'blk tk', 'data-ticker': t, 'aria-pressed': String(t === state.ticker) },
+    h('span', { class: 'tk__sym', translate: 'no' }, t),
     h('span', { class: 'tk__price n', 'data-price': '' }, '—'),
     h('span', { class: 'halt', 'data-halt': '', hidden: true })));
   group.replaceChildren(...buttons);

@@ -1,12 +1,18 @@
-// La traza sobre el hexágono: cada petición baja escalón a escalón por la arquitectura hexagonal.
+// La lámina: el hexágono de la arquitectura dibujado como figura de patente («FIG. 1») y, encima, la tarjeta
+// perforada donde cada orden deja su traza (tarjeta.js). Cada petición baja escalón a escalón por el hexágono:
 // ENTRADA (adaptador driving) → PUERTO IN (aplicación) → DOMINIO → PUERTOS OUT → ADAPTADORES DRIVEN.
-// Cada golpe que enciende un puerto se emite también como «trace:beat»: la cinta (tape.js) imprime ese tramo.
+//
+// La lámina tiene la mitad izquierda oscura y la derecha salvia, así que la figura se dibuja dos veces: en línea
+// clara recortada a la izquierda y en línea oscura recortada a la derecha. Cada pieza es un «gemelo» (Twin) y todo
+// cambio de estado se aplica a las dos copias a la vez.
+// Cada golpe que enciende un puerto se emite también como «trace:beat»: la tarjeta perfora la columna de ese puerto.
 import { state, on, emit, h, setText } from './core.js';
 import { ms, clock, parseIso, money, qty } from './format.js';
 import { STATUS, REASONS } from './core.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('ring');
+const stage = document.getElementById('corro-stage');
 const ladder = document.getElementById('ladder');
 const capEl = document.getElementById('corro-cap');
 const sumEl = document.getElementById('corro-sum');
@@ -34,29 +40,64 @@ export function adapterFamily(adapter = '') {
   if (adapter.startsWith('Jdbc')) return 'JDBC';
   if (adapter.startsWith('Outbox')) return 'Outbox';
   if (adapter === 'MarketMakerSimulator') return 'Simulador';
-  return adapter.length > 12 ? `${adapter.slice(0, 11)}…` : adapter;
+  return adapter.length > 10 ? `${adapter.slice(0, 9)}…` : adapter;
 }
 
-/* ── Geometría (viewBox 760 × 470): tres hexágonos con el mismo centro (x = 380, y = 235) ─
-   Hexágonos de lados planos arriba y abajo; c es lo que entra cada vértice lateral. Las fichas
-   quedan dentro de su anillo (comprobado vértice a vértice con estos números). */
+/** Números de referencia de la figura, como en una lámina de patente. Son también las columnas de la tarjeta. */
+const NUM = {
+  REST: 10, WebSocket: 12, CLI: 14, SIM: 16,
+  SubmitOrderUseCase: 20, CancelOrderUseCase: 22, GetOrderBookUseCase: 24, GetLedgerAuditUseCase: 26, ManageChaosUseCase: 28, MarketHousekeepingUseCase: 30,
+  DOMINIO: 40,
+  OrderBookRepository: 50, AccountRepository: 52, LedgerRepository: 54, TradeRepository: 56, IdempotencyStore: 58, TransactionRunner: 60, EventPublisher: 62, MarketDataFeed: 64,
+};
+
+/** Columnas de la tarjeta perforada, en el orden de la figura: entrada, puertos in, dominio y puertos out. */
+export const COLUMNS = [
+  ...DRIVING.map(([k, l]) => ({ key: `drv:${k}`, num: NUM[k], label: l })),
+  ...IN_PORTS.map((p) => ({ key: `in:${p}`, num: NUM[p], label: short(p) })),
+  { key: 'dom', num: NUM.DOMINIO, label: 'Dominio' },
+  ...OUT_PORTS.map((p) => ({ key: `out:${p}`, num: NUM[p], label: short(p) })),
+];
+const colOf = (key) => COLUMNS.findIndex((c) => c.key === key);
+
+/* ── Geometría de la lámina (viewBox 1000 × 640) ───────────────────────────────────────────────────
+   SPLIT separa la mitad oscura de la salvia. La tarjeta tapa el centro desde y = 170 hasta el borde inferior,
+   como en la lámina de referencia; el dominio queda justo encima, entre los cables de entrada y de salida. */
+export const LAMINA = { w: 1000, h: 640, split: 510 };
+export const CARD = { x: 300, y: 170, w: 420, h: 470 };
 const G = {
-  outer: [4, 6, 756, 464, 28],
-  middle: [124, 40, 636, 430, 20],
-  inner: [314, 150, 446, 320, 26],
-  domY: 235,
-  drv: { x: 22, w: 94, y0: 140, dy: 56 },
-  inp: { x: 142, w: 150, y0: 100, dy: 52 },
-  out: { x: 460, w: 156, y0: 92, dy: 40 },
-  ad: { x: 640, w: 94 },
+  outer: [4, 4, 996, 636, 30],
+  middle: [116, 44, 884, 596, 14],
+  dom: [420, 52, 600, 156, 24],
+  domY: 104,
+  drv: { x: 30, w: 74, ys: [236, 296, 356, 416] },
+  inp: { x: 132, w: 154, y0: 80, dy: 72 },
+  out: { x: 732, w: 118, y0: 70, dy: 62 },
+  ad: { x: 890, w: 66 },
   chipH: 26,
 };
+const CROP = '290 0 440 640'; // contenedores estrechos: solo la tarjeta y el dominio, con un filo de cada mitad
 
 function s(tag, attrs = {}, text) {
   const el = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   if (text !== undefined) el.textContent = text;
   return el;
+}
+
+/** Una pieza dibujada en las dos mitades de la lámina. */
+class Twin {
+  constructor(els) { this.els = els; this._ = {}; }
+  add(...c) { for (const e of this.els) e.classList.add(...c); return this; }
+  remove(...c) { for (const e of this.els) e.classList.remove(...c); return this; }
+  toggle(c, force) { for (const e of this.els) e.classList.toggle(c, force); return this; }
+  has(c) { return this.els[0].classList.contains(c); }
+  text(t) { for (const e of this.els) setText(e, t); return this; }
+  css(k, v) { for (const e of this.els) e.style.setProperty(k, v); return this; }
+  clear() { for (const e of this.els) e.replaceChildren(); return this; }
+}
+function tw(parent, tag, attrs = {}, text) {
+  return new Twin(parent.els.map((p) => { const el = s(tag, attrs, text); p.append(el); return el; }));
 }
 
 function hexagon([x0, y0, x1, y1, c]) {
@@ -66,76 +107,111 @@ function hexagon([x0, y0, x1, y1, c]) {
 }
 
 const nodes = { drv: new Map(), inp: new Map(), out: new Map(), ad: new Map() };
+let fig = null;   // Twin raíz de la figura
+let wires = null; // Twin de los cables
+let dom = null;   // Twin del dominio
 
-function chip(group, x, y, w, label, title) {
-  const g = s('g', { class: 'r-node is-idle' });
-  const tip = s('title', {}, title || label);
-  const rect = s('rect', { x, y, width: w, height: G.chipH });
-  const text = s('text', { x: x + 8, y: y + 18 }, label);
-  g.append(tip, rect, text);
-  g._ = { x, y, w, text, rect, tip };
-  group.append(g);
+function chip(parent, x, y, w, num, label, title) {
+  const g = tw(parent, 'g', { class: 'r-node is-idle' });
+  const tip = tw(g, 'title', {}, title || label);
+  tw(g, 'rect', { x, y, width: w, height: G.chipH });
+  const text = tw(g, 'text', { x: x + 7, y: y + 18 });
+  const numT = tw(text, 'tspan', { class: 'r-num' }, num === null ? '' : `${num} `);
+  const lab = tw(text, 'tspan', {}, label);
+  g._ = { x, y, w, tip, lab, num: numT };
   return g;
+}
+
+/** Número de referencia grande con su línea guía curva, como en las láminas de patente. */
+function refMark(parent, x, y, text, path, anchor = 'start') {
+  tw(parent, 'path', { d: path, class: 'r-lead' });
+  tw(parent, 'text', { x, y, class: 'r-ref', 'text-anchor': anchor }, text);
 }
 
 function build() {
   svg.replaceChildren();
-  svg.append(
-    s('polygon', { points: hexagon(G.outer), class: 'r-band' }),
-    s('polygon', { points: hexagon(G.middle), class: 'r-band r-band--dash' }),
-  );
-  // Sin rótulos de anillo: la forma ya dice entrada a la izquierda, salida a la derecha y dominio en el centro.
-  const cx = (G.inner[0] + G.inner[2]) / 2;
+  const { w: W, h: H, split } = LAMINA;
+  const defs = s('defs');
+  const clipL = s('clipPath', { id: 'lam-l' }); clipL.append(s('rect', { x: 0, y: 0, width: split, height: H }));
+  const clipR = s('clipPath', { id: 'lam-r' }); clipR.append(s('rect', { x: split, y: 0, width: W - split, height: H }));
+  defs.append(clipL, clipR);
+  svg.append(defs,
+    s('rect', { x: 0, y: 0, width: split, height: H, class: 'lam-osc' }),
+    s('rect', { x: split, y: 0, width: W - split, height: H, class: 'lam-sal' }));
 
-  const wires = s('g', { class: 'r-wires' });
-  svg.append(wires);
-  svg._wires = wires;
+  const L = s('g', { class: 'fig fig--clara', 'clip-path': 'url(#lam-l)' });
+  const R = s('g', { class: 'fig fig--oscura', 'clip-path': 'url(#lam-r)' });
+  svg.append(L, R);
+  fig = new Twin([L, R]);
+
+  // El dibujo: anillo de adaptadores, anillo discontinuo de puertos y números de referencia.
+  tw(fig, 'polygon', { points: hexagon(G.outer), class: 'r-band' });
+  tw(fig, 'polygon', { points: hexagon(G.middle), class: 'r-band r-band--dash' });
+  // 100: anillo de adaptadores · 200: anillo de puertos · 300: dominio (las piezas llevan su propio número).
+  refMark(fig, 126, 612, '100', 'M132 604 C 150 606, 162 618, 166 636', 'end');
+  refMark(fig, 166, 548, '200', 'M206 556 C 222 566, 228 580, 226 596');
+  refMark(fig, 380, 36, '300', 'M386 26 C 410 24, 430 34, 444 52', 'end');
+  // Flecha de la petición que entra por la izquierda, como la de la lámina de referencia.
+  tw(fig, 'polyline', { points: '14,140 67,140 67,214', class: 'r-arrow' });
+  tw(fig, 'polygon', { points: '60,206 74,206 67,226', class: 'r-arrow-h' });
+  tw(fig, 'text', { x: 18, y: 130, class: 'r-cap' }, 'PETICIÓN');
+  tw(fig, 'text', { x: 0, y: 0, class: 'r-fig', transform: 'translate(985 628) rotate(-90)' }, 'FIG. 1');
+
+  wires = tw(fig, 'g', { class: 'r-wires' });
 
   // Dominio
-  const dom = s('g', { class: 'r-domain' });
-  dom.append(
-    s('polygon', { points: hexagon(G.inner), class: 'r-dom' }),
-    s('polygon', { points: hexagon([G.inner[0] - 7, G.inner[1] - 6, G.inner[2] + 7, G.inner[3] + 6, G.inner[4] + 3]), class: 'r-dom-ring' }),
-    s('text', { x: cx, y: 204, 'text-anchor': 'middle', class: 'r-dom-t' }, 'DOMINIO'),
-    s('text', { x: cx, y: 226, 'text-anchor': 'middle', class: 'r-dom-s' }, 'casación · riesgo'),
-    s('text', { x: cx, y: 244, 'text-anchor': 'middle', class: 'r-dom-s' }, 'breaker · asientos'),
-  );
-  const domMs = s('text', { x: cx, y: 272, 'text-anchor': 'middle', class: 'r-dom-ms' }, '');
-  const domWhy = s('text', { x: cx, y: 294, 'text-anchor': 'middle', class: 'r-dom-why' }, '');
-  dom.append(domMs, domWhy);
-  dom._ = { ms: domMs, why: domWhy };
-  svg.append(dom);
-  svg._dom = dom;
+  const [dx0, , dx1] = G.dom;
+  const cx = (dx0 + dx1) / 2;
+  dom = tw(fig, 'g', { class: 'r-domain' });
+  tw(dom, 'polygon', { points: hexagon(G.dom), class: 'r-dom' });
+  tw(dom, 'polygon', { points: hexagon([G.dom[0] - 7, G.dom[1] - 6, G.dom[2] + 7, G.dom[3] + 6, G.dom[4] + 3]), class: 'r-dom-ring' });
+  const domT = tw(dom, 'text', { x: cx, y: 87, 'text-anchor': 'middle', class: 'r-dom-t' });
+  tw(domT, 'tspan', { class: 'r-num' }, `${NUM.DOMINIO} `);
+  tw(domT, 'tspan', {}, 'DOMINIO');
+  tw(dom, 'text', { x: cx, y: 105, 'text-anchor': 'middle', class: 'r-dom-s' }, 'casación · riesgo · asientos');
+  dom._.ms = tw(dom, 'text', { x: cx, y: 124, 'text-anchor': 'middle', class: 'r-dom-ms' }, '');
+  dom._.why = tw(dom, 'text', { x: cx, y: 142, 'text-anchor': 'middle', class: 'r-dom-why' }, '');
 
-  const g = s('g');
-  svg.append(g);
+  const g = tw(fig, 'g');
   DRIVING.forEach(([key, label], i) => {
-    const y = G.drv.y0 + i * G.drv.dy;
-    const n = chip(g, G.drv.x, y, G.drv.w, label, key === 'SIM' ? 'Simulador de market makers' : `Adaptador driving ${key}`);
-    const t = s('text', { x: G.drv.x + G.drv.w / 2, y: y + G.chipH + 15, 'text-anchor': 'middle', class: 'r-ms' }, '');
-    g.append(t); n._.ms = t;
+    const y = G.drv.ys[i];
+    const n = chip(g, G.drv.x, y, G.drv.w, NUM[key], label, key === 'SIM' ? 'Simulador de market makers' : `Adaptador driving ${key}`);
+    n._.ms = tw(g, 'text', { x: G.drv.x, y: y + G.chipH + 14, class: 'r-ms' }, '');
+    n._.col = colOf(`drv:${key}`);
     nodes.drv.set(key, n);
   });
   IN_PORTS.forEach((port, i) => {
     const y = G.inp.y0 + i * G.inp.dy;
-    const n = chip(g, G.inp.x, y, G.inp.w, short(port), port);
-    const t = s('text', { x: G.inp.x + G.inp.w, y: y + G.chipH + 15, 'text-anchor': 'end', class: 'r-ms' }, '');
-    g.append(t); n._.ms = t;
+    const n = chip(g, G.inp.x, y, G.inp.w, NUM[port], short(port), port);
+    n._.ms = tw(g, 'text', { x: G.inp.x + G.inp.w, y: y + G.chipH + 14, 'text-anchor': 'end', class: 'r-ms' }, '');
+    n._.col = colOf(`in:${port}`);
     nodes.inp.set(port, n);
   });
   OUT_PORTS.forEach((port, i) => {
     const y = G.out.y0 + i * G.out.dy;
-    const n = chip(g, G.out.x, y, G.out.w, short(port), port);
-    n.classList.add('r-node--out'); // etiqueta y cifra comparten la ficha: un punto menos para que no se pisen
-    const t = s('text', { x: G.out.x + G.out.w - 6, y: y + 18, 'text-anchor': 'end', class: 'r-ms r-ms--in' }, '');
-    g.append(t); n._.ms = t;
+    const n = chip(g, G.out.x, y, G.out.w, NUM[port], short(port), port);
+    n._.ms = tw(g, 'text', { x: G.out.x, y: y + G.chipH + 14, class: 'r-ms' }, '');
+    n._.col = colOf(`out:${port}`);
     nodes.out.set(port, n);
     // Sin placa hasta que una traza revela el adaptador real (nunca un «—» inventado).
-    const ad = chip(g, G.ad.x, y, G.ad.w, '', `Adaptador de ${port}: aún sin trazar`);
-    ad.classList.add('r-unset');
+    const ad = chip(g, G.ad.x, y, G.ad.w, null, '', `Adaptador de ${port}: aún sin trazar`);
+    ad.add('r-unset');
     nodes.ad.set(port, ad);
   });
+
+  // Hueco de la tarjeta perforada (la dibuja tarjeta.js) y marco de la lámina por encima de todo.
+  svg.append(s('g', { id: 'tarjeta' }), s('rect', { x: 0.5, y: 0.5, width: W - 1, height: H - 1, class: 'lam-marco' }));
 }
+
+/* Lámina entera cuando cabe; en contenedores estrechos se recorta a la tarjeta y la escalera lleva los nombres. */
+function fit() {
+  const crop = stage.clientWidth < 760;
+  stage.classList.toggle('is-crop', crop);
+  // Recortada y con sitio (tableta, escritorio estrecho): la tarjeta a la izquierda y la escalera a su lado.
+  stage.classList.toggle('is-side', crop && stage.clientWidth >= 620);
+  svg.setAttribute('viewBox', crop ? CROP : `0 0 ${LAMINA.w} ${LAMINA.h}`);
+}
+new ResizeObserver(fit).observe(stage);
 
 /* ── Estado de trazas ──────────────────────────────────────────── */
 const traces = new Map(); // traceId → { steps: [], at }
@@ -162,23 +238,22 @@ function resetVisual() {
   svg.classList.remove('is-sim');
   for (const map of Object.values(nodes)) {
     for (const n of map.values()) {
-      n.classList.remove('on', 'err');
-      n.classList.add('is-idle'); // en reposo todo vuelve a filete: solo se enciende lo que toca esta traza
-      if (n._.ms) n._.ms.classList.remove('on');
+      n.remove('on', 'err');
+      n.add('is-idle'); // en reposo todo vuelve a línea: solo se enciende lo que toca esta traza
+      n._.ms?.remove('on');
     }
   }
-  svg._dom.classList.remove('on', 'err');
-  setText(svg._dom._.ms, '');
-  setText(svg._dom._.why, '');
-  svg._wires.replaceChildren();
+  dom.remove('on', 'err');
+  dom._.ms.text('');
+  dom._.why.text('');
+  wires.clear();
 }
 
 function wire(points) {
-  const poly = s('polyline', { points: points.map((p) => p.join(',')).join(' '), class: 'r-wire-on' });
+  const poly = tw(wires, 'polyline', { points: points.map((p) => p.join(',')).join(' '), class: 'r-wire-on' });
   let len = 0;
   for (let i = 1; i < points.length; i++) len += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
-  poly.style.setProperty('--len', Math.ceil(len));
-  svg._wires.append(poly);
+  poly.css('--len', Math.ceil(len));
   return poly;
 }
 
@@ -227,89 +302,87 @@ function plan(trace) {
 }
 
 function adoptIn(port) {
-  // Puerto de entrada que no estaba dibujado: reutiliza el último hueco con su nombre real.
+  // Puerto de entrada que no estaba dibujado: reutiliza el último hueco (y su columna) con su nombre real.
   const last = nodes.inp.get(IN_PORTS[IN_PORTS.length - 1]);
-  setText(last._.text, short(port));
-  setText(last._.tip, port);
+  last._.lab.text(short(port));
+  last._.tip.text(port);
   nodes.inp.set(port, last);
   return last;
 }
 function adoptOut(port) {
   const last = nodes.out.get(OUT_PORTS[OUT_PORTS.length - 1]);
-  setText(last._.text, short(port));
-  setText(last._.tip, port);
+  last._.lab.text(short(port));
+  last._.tip.text(port);
   nodes.out.set(port, last);
   nodes.ad.set(port, nodes.ad.get(OUT_PORTS[OUT_PORTS.length - 1]));
   return last;
 }
 
 function applyBeat(b, p, idx) {
-  const domX0 = G.inner[0];
-  const domX1 = G.inner[2];
+  const domX0 = G.dom[0];
+  const domX1 = G.dom[2];
   if (b.kind === 'drv') {
-    b.node.classList.remove('is-idle');
-    b.node.classList.add('on');
-    b.node.classList.toggle('err', techErr(p, b.step));
-    if (b.step) { setText(b.node._.ms, ms(b.step.durationMs)); b.node._.ms.classList.add('on'); }
+    b.node.remove('is-idle').add('on').toggle('err', techErr(p, b.step));
+    if (b.step) { b.node._.ms.text(ms(b.step.durationMs)).add('on'); }
   } else if (b.kind === 'in') {
-    const w = wire([[G.drv.x + G.drv.w, cy(b.from)], [G.middle[0], cy(b.from)], [G.middle[0], cy(b.node)], [b.node._.x, cy(b.node)]]);
-    b.node.classList.remove('is-idle');
-    b.node.classList.add('on');
-    b.node.classList.toggle('err', techErr(p, b.step));
-    setText(b.node._.ms, ms(b.step.durationMs)); b.node._.ms.classList.add('on');
+    const w = wire([[G.drv.x + G.drv.w, cy(b.from)], [118, cy(b.from)], [118, cy(b.node)], [b.node._.x, cy(b.node)]]);
+    b.node.remove('is-idle').add('on').toggle('err', techErr(p, b.step));
+    b.node._.ms.text(ms(b.step.durationMs)).add('on');
     light(w);
   } else if (b.kind === 'dom') {
     if (b.from) {
       const x = b.from._.x + b.from._.w;
-      light(wire([[x, cy(b.from)], [x + 10, cy(b.from)], [x + 10, G.domY], [domX0, G.domY]]));
+      light(wire([[x, cy(b.from)], [296, cy(b.from)], [296, G.domY], [domX0, G.domY]]));
     }
-    svg._dom.classList.add('on');
-    svg._dom.classList.toggle('err', p.rejected);
-    setText(svg._dom._.ms, ms(p.done.domainMs));
-    setText(svg._dom._.why, p.rejected ? (p.reason || 'RECHAZO') : '');
+    dom.add('on').toggle('err', p.rejected);
+    dom._.ms.text(ms(p.done.domainMs));
+    dom._.why.text(p.rejected ? (p.reason || 'RECHAZO') : '');
   } else if (b.kind === 'out') {
     const n = b.node;
-    const first = !n.classList.contains('on');
-    if (first) light(wire([[domX1, G.domY], [domX1 + 7, G.domY], [domX1 + 7, cy(n)], [n._.x, cy(n)]]));
-    n.classList.remove('is-idle');
-    n.classList.add('on');
-    n.classList.toggle('err', b.agg.err && !p.rejected);
-    setText(n._.ms, `${b.agg.n > 1 ? `${b.agg.n}× ` : ''}${ms(b.agg.total).replace(' ms', '')}`);
-    n._.ms.classList.add('on');
+    const first = !n.has('on');
+    if (first) light(wire([[domX1, G.domY], [724, G.domY], [724, cy(n)], [n._.x, cy(n)]]));
+    n.remove('is-idle').add('on').toggle('err', b.agg.err && !p.rejected);
+    n._.ms.text(`${b.agg.n > 1 ? `${b.agg.n}× ` : ''}${ms(b.agg.total)}`).add('on');
     const ad = nodes.ad.get(b.step.port);
     if (ad) {
-      setText(ad._.text, adapterFamily(b.step.adapter));
-      setText(ad._.tip, `${b.step.port} → ${b.step.adapter}`);
+      ad._.lab.text(adapterFamily(b.step.adapter));
+      ad._.tip.text(`${b.step.port} → ${b.step.adapter}`);
       const go = () => {
         if (first) light(wire([[n._.x + n._.w, cy(n)], [ad._.x, cy(ad)]]));
-        ad.classList.remove('is-idle', 'r-unset');
-        ad.classList.add('on');
-        ad.classList.toggle('err', b.agg.err && !p.rejected);
+        ad.remove('is-idle', 'r-unset').add('on').toggle('err', b.agg.err && !p.rejected);
       };
       if (state.reducedMotion) go(); else timers.push(setTimeout(go, Math.min(70, p.gap / 2)));
     }
   }
   ladderBeat(b, p);
-  miniBeat(b, p);
-  emit('trace:beat', tapeBeat(b, p, idx));
+  emit('trace:beat', cardBeat(b, p, idx));
 }
 
-/** Lo que la cinta necesita de cada golpe: etiqueta en español, ms y estado. */
-function tapeBeat(b, p, idx) {
+/** Lo que la tarjeta necesita de cada golpe: columna, número de referencia, etiqueta, ms y estado. */
+function cardBeat(b, p, idx) {
   const base = { traceId: p.traceId, index: idx, sim: p.sim, kind: b.kind };
   if (b.kind === 'drv') {
-    return { ...base, label: b.step ? `Entrada ${b.step.port}` : 'Simulador', ms: b.step ? Number(b.step.durationMs) : null, stamp: clock(p.t0), err: techErr(p, b.step) };
+    const col = b.node._.col;
+    return { ...base, col, num: COLUMNS[col].num, label: b.step ? `Entrada ${b.step.port}` : 'Simulador', ms: b.step ? Number(b.step.durationMs) : null, stamp: clock(p.t0), err: techErr(p, b.step), calls: 1 };
   }
-  if (b.kind === 'in') return { ...base, label: short(b.step.port), ms: Number(b.step.durationMs), err: techErr(p, b.step) };
+  if (b.kind === 'in') {
+    const col = b.node._.col;
+    return { ...base, col, num: COLUMNS[col].num, label: short(b.step.port), ms: Number(b.step.durationMs), err: techErr(p, b.step), calls: 1 };
+  }
   if (b.kind === 'dom') {
-    return { ...base, label: p.rejected ? `Dominio · ${p.reason || 'rechazo'}` : 'Dominio', ms: Number(p.done.domainMs), err: p.rejected };
+    const col = colOf('dom');
+    return { ...base, col, num: NUM.DOMINIO, label: p.rejected ? `Dominio · ${p.reason || 'rechazo'}` : 'Dominio', ms: Number(p.done.domainMs), err: p.rejected, calls: 1 };
   }
+  const col = b.node._.col;
   const n = b.grouped ? b.agg.n : 1;
   return {
     ...base,
+    col,
+    num: COLUMNS[col].num,
     label: `${short(b.step.port)}${n > 1 ? ` ×${n}` : ''}`,
     ms: b.grouped ? b.agg.total : Number(b.step.durationMs),
     err: b.step.outcome === 'ERROR' && !p.rejected,
+    calls: b.agg.n,
   };
 }
 
@@ -321,12 +394,12 @@ function techErr(p, step) {
   return step?.outcome === 'ERROR' && !p.rejected;
 }
 
-function light(el) {
-  if (state.reducedMotion) { el.classList.add('on'); return; }
-  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+function light(t) {
+  if (state.reducedMotion) { t.add('on'); return; }
+  requestAnimationFrame(() => requestAnimationFrame(() => t.add('on')));
 }
 
-/* ── Pie en serif: qué tocó la traza y cuánto tardó (lo que antes contaban los sellos) ── */
+/* ── Pie: qué tocó la traza y cuánto tardó ── */
 function caption(p) {
   if (!capEl) return;
   const ports = new Set(p.steps.filter((st) => st.layer !== 'DRIVING_ADAPTER').map((st) => st.port)).size;
@@ -344,98 +417,29 @@ function caption(p) {
   const lead = p.rejected
     ? `${who} se rechazó en el dominio${p.reason ? ` por ${p.reason}` : ''} tras tocar ${puertos} en ${total}.`
     : `${who} tocó ${puertos}${fam} en ${total}.`;
-  setText(capEl, `${lead} Cada tramo de la cinta mide lo que tardó.`);
+  setText(capEl, `${lead} Cada puerto perfora su columna; la fila es el número de cifras de su latencia en µs.`);
 }
 
-/* ── Hexágono compacto (columnas estrechas): solo los puertos que toca la traza, sin rótulos ──
-   viewBox 300 × 190, mismos tres anillos con el centro en y = 95. Encima de la escalera, que lleva el texto. */
-const mini = document.getElementById('ring-mini');
-const M = { outer: [4, 4, 296, 186, 30], middle: [48, 26, 252, 164, 22], inner: [118, 66, 182, 124, 16], y: 95, drv: 27, inp: 84, out: 206, ad: 266, half: 5 };
-
-function miniWire(parent, pts) {
-  const poly = s('polyline', { points: pts.map((q) => q.join(',')).join(' '), class: 'r-wire-on' });
-  let len = 0;
-  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-  poly.style.setProperty('--len', Math.ceil(len));
-  parent.append(poly);
-  return poly;
-}
-function miniNode(parent, x, y) {
-  const r = s('rect', { x: x - M.half, y: y - M.half, width: M.half * 2, height: M.half * 2, class: 'm-node' });
-  parent.append(r);
-  return r;
-}
-
-function miniBuild(p) {
-  if (!mini) return;
-  mini.replaceChildren();
-  mini.classList.toggle('is-sim', p.sim);
-  const wires = s('g');
-  const nodesG = s('g');
-  const dom = s('g', { class: 'r-domain' });
-  dom.append(
-    s('polygon', { points: hexagon(M.inner), class: 'r-dom' }),
-    s('polygon', { points: hexagon([M.inner[0] - 6, M.inner[1] - 5, M.inner[2] + 6, M.inner[3] + 5, M.inner[4] + 3]), class: 'r-dom-ring' }),
-  );
-  mini.append(
-    s('polygon', { points: hexagon(M.outer), class: 'r-band' }),
-    s('polygon', { points: hexagon(M.middle), class: 'r-band r-band--dash' }),
-    wires, dom, nodesG,
-  );
-  const y = M.y;
-  const m = { dom, out: new Map() };
-  m.drv = miniNode(nodesG, M.drv, y);
-  if (p.inStep) {
-    m.inWire = miniWire(wires, [[M.drv + M.half, y], [M.inp - M.half, y]]);
-    m.inp = miniNode(nodesG, M.inp, y);
-    m.domWire = miniWire(wires, [[M.inp + M.half, y], [M.inner[0], y]]);
-  } else {
-    m.domWire = miniWire(wires, [[M.drv + M.half, y], [M.inner[0], y]]);
-  }
-  const ports = [...new Set(p.outs.map((st) => st.port))].slice(0, 8);
-  const step = ports.length > 1 ? Math.min(18, 104 / (ports.length - 1)) : 0;
-  ports.forEach((port, i) => {
-    const py = Math.round(y + (i - (ports.length - 1) / 2) * step);
-    m.out.set(port, {
-      wire: miniWire(wires, [[M.inner[2], y], [M.inner[2] + 12, y], [M.inner[2] + 12, py], [M.out - M.half, py]]),
-      node: miniNode(nodesG, M.out, py),
-      adWire: miniWire(wires, [[M.out + M.half, py], [M.ad - M.half, py]]),
-      ad: miniNode(nodesG, M.ad, py),
-    });
-  });
-  mini._m = m;
-}
-
-function miniBeat(b, p) {
-  const m = mini?._m;
-  if (!m) return;
-  const on = (el, err = false) => { if (!el) return; el.classList.add('on'); el.classList.toggle('err', err); };
-  if (b.kind === 'drv') on(m.drv, techErr(p, b.step));
-  else if (b.kind === 'in') { light(m.inWire); on(m.inp, techErr(p, b.step)); }
-  else if (b.kind === 'dom') { light(m.domWire); m.dom.classList.add('on'); m.dom.classList.toggle('err', p.rejected); }
-  else if (b.kind === 'out') {
-    const o = m.out.get(b.step.port);
-    if (!o || o.node.classList.contains('on')) return;
-    light(o.wire); on(o.node, b.agg.err && !p.rejected);
-    light(o.adWire); on(o.ad, b.agg.err && !p.rejected);
-  }
-}
-
-/* ── Escalera (vista móvil y accesible) ─────────────────────────── */
+/* ── Escalera (vista estrecha y accesible) ─────────────────────── */
 function buildLadder(p) {
   const items = [];
   const li = (cls, k, main, m) => h('li', { class: cls }, h('span', { class: 'lk' }, k), h('span', { class: 'lp' }, ...main), h('span', { class: 'lm' }, m));
   const base = p.sim ? 'sim' : '';
   const d = p.driving;
-  items.push(li(base, '1', d ? [h('b', {}, d.port), ` · ${d.method} · ${d.adapter}`] : [h('b', {}, 'SIM'), ' · simulador'], d ? ms(d.durationMs) : '—'));
-  if (p.inStep) items.push(li(base, '2', [h('b', {}, p.inStep.port), ` · ${p.inStep.adapter}`], ms(p.inStep.durationMs)));
-  items.push(li(`${base}${p.rejected ? ' err' : ''}`, '3', [h('b', {}, 'Dominio'), p.rejected ? ` · rechazo ${p.reason || ''}` : ' · casación, riesgo y asientos'], ms(p.done.domainMs)));
+  // La escalera numera cada paso con el número de referencia de su pieza en la lámina (y columna de la tarjeta).
+  const numOf = (n) => (n ? String(COLUMNS[n._.col].num) : '');
+  const drvNode = nodes.drv.get(d ? (nodes.drv.has(d.port) ? d.port : 'REST') : 'SIM');
+  items.push(li(base, numOf(drvNode), d ? [h('b', {}, d.port), ` · ${d.method} · ${d.adapter}`] : [h('b', {}, 'SIM'), ' · simulador'], d ? ms(d.durationMs) : '—'));
+  if (p.inStep) {
+    items.push(li(base, numOf(nodes.inp.get(p.inStep.port)), [h('b', {}, p.inStep.port), ` · ${p.inStep.adapter}`], ms(p.inStep.durationMs)));
+  }
+  items.push(li(`${base}${p.rejected ? ' err' : ''}`, String(NUM.DOMINIO), [h('b', {}, 'Dominio'), p.rejected ? ` · rechazo ${p.reason || ''}` : ' · casación, riesgo y asientos'], ms(p.done.domainMs)));
   const seen = new Map();
   for (const st of p.outs) {
     if (seen.has(st.port)) continue;
     const all = p.outs.filter((o) => o.port === st.port);
     const total = all.reduce((a, o) => a + Number(o.durationMs), 0);
-    const el = li(`${base}${!p.rejected && all.some((o) => o.outcome === 'ERROR') ? ' err' : ''}`, '4', [h('b', {}, st.port), ` → ${st.adapter}${all.length > 1 ? ` · ${all.length} llamadas` : ''}`], ms(total));
+    const el = li(`${base}${!p.rejected && all.some((o) => o.outcome === 'ERROR') ? ' err' : ''}`, numOf(nodes.out.get(st.port)), [h('b', {}, st.port), ` → ${st.adapter}${all.length > 1 ? ` · ${all.length} llamadas` : ''}`], ms(total));
     seen.set(st.port, el);
     items.push(el);
   }
@@ -463,7 +467,6 @@ function play(trace, mine) {
   resetVisual();
   svg.classList.toggle('is-sim', p.sim);
   buildLadder(p);
-  miniBuild(p);
   current = trace;
   currentPlan = p;
   lastTrace = { ...p, mine, traceId: trace.id };
@@ -471,7 +474,7 @@ function play(trace, mine) {
   header(trace, p, mine);
   caption(p);
 
-  emit('trace:start', { traceId: trace.id, sim: p.sim, mine });
+  emit('trace:start', { traceId: trace.id, sim: p.sim, mine, origin: p.done.origin, rootPort: p.done.rootPort });
   const end = () => emit('trace:end', {
     traceId: trace.id, sim: p.sim, mine, rejected: p.rejected, reason: p.reason,
     origin: p.done.origin, rootPort: p.done.rootPort, totalMs: Number(p.done.adapterMs || p.done.totalMs), at: clock(occurred),
@@ -520,7 +523,7 @@ on('order-result', ({ requestId, order, problem, replayed }) => {
     if (current?.id === requestId && lastTrace?.rejected) {
       lastTrace.reason = problem.code;
       if (currentPlan) currentPlan.reason = problem.code;
-      if (svg._dom.classList.contains('on')) setText(svg._dom._.why, problem.code);
+      if (dom.has('on')) dom._.why.text(problem.code);
       emit('trace', lastTrace);
     }
   }
@@ -562,6 +565,7 @@ on('sse:trace.completed', ({ payload: p, occurredAt }) => {
 simToggle.addEventListener('change', () => {
   if (!simToggle.checked && current && isBackground(current.completed, current.steps)) {
     resetVisual();
+    emit('trace:clear');
     setText(sumEl, 'Trazas de fondo ocultas: solo se muestran órdenes y caos.');
   }
 });
@@ -571,3 +575,4 @@ on('reset', () => { orderInfo.clear(); });
 export const getLastTrace = () => lastTrace;
 
 build();
+fit();

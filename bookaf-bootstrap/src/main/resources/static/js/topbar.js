@@ -129,9 +129,6 @@ on('system', (s) => {
   document.getElementById('adapter-tag').title = `Perfil ${s.profile} · persistencia ${s.persistence} · versión ${s.version}`;
 });
 
-document.getElementById('link-como').addEventListener('click', (e) => {
-  e.preventDefault();
-  emit('open-tab', 'como');
-});
+// El enlace #link-como de la barra superior abre la guía completa (/proyecto/caso-bookaf/) en otra pestaña.
 
 buildTickers();
